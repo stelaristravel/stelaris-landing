@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png (LANDING_SPEC §5: 1200×630, olive mark on paper + headline).
+  Not part of the site build. To regenerate, with `npm run dev` running:
+    ../.claude/skills/impeccable/scripts/impeccable.cmd shot http://localhost:5173/og/og-image.html --viewport 1200x630 --out og/out
+  then copy og/out/1200x630.png to public/og-image.png.
+  Uses the same fonts and tokens as the site (src/index.css).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Rovai — Open Graph image source</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="m-0 overflow-hidden">
+    <main class="paper-grain relative isolate flex h-[630px] w-[1200px] flex-col justify-between overflow-hidden bg-paper px-[88px] py-[76px]">
+      <div class="flex items-center gap-4 text-olive-600">
+        <img src="/favicon.svg" alt="" width="64" height="64" />
+        <span class="font-display text-[44px] leading-none font-[450] tracking-(--tracking-heading) text-ink">Rovai</span>
+      </div>
+
+      <div>
+        <span class="stamp border-olive-600 px-2 text-olive-600">Early access</span>
+        <h1 class="mt-6 max-w-[15ch] font-display text-[84px] leading-[1.02] font-[450] tracking-(--tracking-heading) text-ink">
+          Every trip, kept in one <em class="font-[450]">calm</em> place.
+        </h1>
+      </div>
+
+      <p class="flex items-center gap-4 font-display text-[30px] text-olive-600 italic">
+        <svg width="72" height="2" viewBox="0 0 72 2" aria-hidden="true">
+          <line x1="0" y1="1" x2="72" y2="1" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" />
+        </svg>
+        Your journey, perfectly mapped.
+      </p>
+
+      <!-- Faint compass mark on the right, like a stamp on a field notebook page. -->
+      <img
+        src="/favicon.svg"
+        alt=""
+        width="420"
+        height="420"
+        class="pointer-events-none absolute -right-[60px] top-1/2 -z-10 -translate-y-1/2 opacity-[0.12]"
+      />
+    </main>
+  </body>
+</html>

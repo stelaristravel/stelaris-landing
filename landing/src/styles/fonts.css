@@ -1,0 +1,7 @@
+/* Self-hosted via Fontsource (BRAND.md §5). Fontsource ships font-display: swap.
+   Fraunces "full" includes the opsz, wght, SOFT and WONK axes;
+   SOFT 50 / WONK 0 are applied through --font-display in brand/tokens.css. */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css"; /* one accent word per heading */
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";

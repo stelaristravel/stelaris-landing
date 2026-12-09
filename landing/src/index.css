@@ -1,0 +1,131 @@
+@import "./styles/fonts.css";
+@import "tailwindcss";
+@import "../../brand/tokens.css";
+
+/* Base styles. Values come from brand/tokens.css only (BRAND.md §1). */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* clears the sticky nav for anchor links */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings: var(--font-display--font-variation-settings);
+    font-weight: var(--font-weight-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-olive-200);
+    color: var(--color-ink);
+  }
+
+  /* Visible focus ring everywhere (BRAND.md §12). */
+  :focus-visible {
+    outline: 2px solid var(--color-olive-500);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Lock page scroll while a modal sheet is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion (BRAND.md §11): transform + opacity only, ease-soft, 150 / 220 / 320ms.
+   Every animated element is visible by default; animations only add an entrance on top.
+   --------------------------------------------------------------------------- */
+
+/* Enter: fade + small rise. The rise uses the `translate` property so it never fights a
+   `rotate` (tilted stamps and notes) or a Tailwind `transform` utility on the same element. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 4px);
+  }
+}
+
+/* Headline variant: rise without the fade, so the largest text paints at once (LCP). */
+@keyframes rise-only {
+  from {
+    translate: 0 var(--rise, 4px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Page-load entrance (hero only). Order with --i (30ms steps) or an explicit --delay. */
+.enter {
+  --rise: 6px;
+  animation: rise-in var(--dur-slow) var(--ease-soft) both;
+  animation-delay: var(--delay, calc(var(--i, 0) * 30ms));
+}
+
+/* The hero h1 and subtitle are the largest paints (LCP): they move but never start transparent. */
+.enter-rise {
+  --rise: 6px;
+  animation: rise-only var(--dur-slow) var(--ease-soft) both;
+  animation-delay: var(--delay, calc(var(--i, 0) * 30ms));
+}
+
+/* Scroll reveal for short lists (Features tiles, How it works steps, Plans cards).
+   useReveal() sets data-reveal="animate" on the container just before it scrolls into view;
+   containers already on screen at load get "static" and never animate. Max 6 items. */
+[data-reveal="animate"] [data-reveal-item] {
+  --rise: 6px;
+  animation: rise-in var(--dur-slow) var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+/* Reduced motion: no travel, no stagger, a short fade (--dur-slow drops to 120ms in tokens.css). */
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  [data-reveal="animate"] [data-reveal-item] {
+    animation-name: fade-in;
+    animation-delay: 0ms;
+  }
+
+  .enter-rise {
+    animation: none;
+  }
+}

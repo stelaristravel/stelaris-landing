@@ -1,0 +1,156 @@
+/* ==========================================================================
+   ROVAI — brand tokens (Tailwind CSS v4 @theme)
+   The ONLY source of colors, fonts, type scale, radii, shadows and motion.
+   Rules and rationale: ./BRAND.md. Import after `@import "tailwindcss";`.
+
+   Values marked DERIVED are not stated in BRAND.md; they were derived from
+   its stated values and are pending María Paz's approval (BRAND.md §13).
+   ========================================================================== */
+
+@theme {
+  /* --- Reset Tailwind's default palette: brand colors only (BRAND §1) --- */
+  --color-*: initial;
+
+  /* --- Neutrals: paper, ink (BRAND §4) --- */
+  --color-paper: #f6f4ee;        /* page background */
+  --color-surface: #fffefb;      /* tiles, cards, sheets, inputs */
+  --color-sunken: #eeebe2;       /* wells, segmented track, skeletons */
+  --color-line: #e2ded3;         /* 1px hairlines */
+  --color-line-strong: #cfcab9;  /* hover + input borders */
+  --color-ink: #1e2117;          /* headings + body */
+  --color-ink-2: #4a4e40;        /* secondary text, icons */
+  --color-ink-3: #686c5d;        /* meta, captions, placeholders */
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* --- Brand: olive (BRAND §4) --- */
+  --color-olive-50: #f3f4ea;     /* selected rows, icon circles */
+  --color-olive-100: #e3e6cf;    /* DERIVED: midpoint of 50 and 200 */
+  --color-olive-200: #c9cfa6;    /* focus ring, highlights */
+  --color-olive-500: #6c763a;    /* illustrations, progress, focus border */
+  --color-olive-600: #565f2d;    /* primary buttons, links, logo */
+  --color-olive-700: #434a24;    /* pressed, footer, CTA band */
+  --color-olive-800: #33381b;    /* DERIVED: one step darker than 700, for the white logo (BRAND §6) */
+
+  /* --- Accent + stamp (BRAND §4) --- */
+  --color-clay: #b4643c;         /* one highlight per view; never small text */
+  --color-sand: #e4d8bf;         /* stamp fills, postcard mats on dark */
+
+  /* --- Status (BRAND §4) --- */
+  --color-success: #565f2d;      /* = olive-600 */
+  --color-success-bg: #f3f4ea;   /* = olive-50 */
+  --color-warning: #7d5d0e;
+  --color-warning-bg: #f5ecd6;
+  --color-danger: #a33f2c;
+  --color-danger-bg: #f6e3de;
+  --color-info: #4f6070;
+  --color-info-bg: #e5eaee;
+
+  /* --- Travel advisory levels (BRAND §4) ---
+     DERIVED: BRAND names ochre and brick without hex values; they reuse the
+     warning and danger hues so the palette doesn't grow. */
+  --color-advisory-1: #565f2d;   /* olive: exercise normal precautions */
+  --color-advisory-2: #7d5d0e;   /* ochre: exercise increased caution */
+  --color-advisory-3: #b4643c;   /* clay: reconsider travel */
+  --color-advisory-4: #a33f2c;   /* brick: do not travel */
+
+  /* --- Typography (BRAND §5) --- */
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-display--font-variation-settings: "SOFT" 50, "WONK" 0;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Scale (px): 12 · 14 · 16 · 18 · 20 · 24 · 32 · 40 · 56 · 72 */
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;    --text-sm--line-height: 1.45;
+  --text-base: 1rem;      --text-base--line-height: 1.55;
+  --text-lg: 1.125rem;    --text-lg--line-height: 1.55;
+  --text-xl: 1.25rem;     --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;     --text-2xl--line-height: 1.25;
+  --text-3xl: 2rem;       --text-3xl--line-height: 1.15;
+  --text-4xl: 2.5rem;     --text-4xl--line-height: 1.1;
+  --text-5xl: 3.5rem;     --text-5xl--line-height: 1.05;
+  --text-6xl: 4.5rem;     --text-6xl--line-height: 1.02; /* landing hero only */
+
+  --font-weight-heading: 450;    /* Fraunces headings: never bold (BRAND §5) */
+
+  --tracking-heading: -0.02em;
+  --tracking-stamp: 0.08em;
+
+  /* --- Layout (BRAND §7) --- */
+  --container-page: 75rem;       /* 1200px max width */
+  --breakpoint-2xl: 90rem;       /* 1440 */
+
+  /* --- Radius (BRAND §7) --- */
+  --radius-xs: 4px;              /* DERIVED: stamps */
+  --radius-sm: 10px;             /* inputs */
+  --radius-md: 14px;             /* buttons, rows, photos */
+  --radius-lg: 20px;             /* tiles, cards */
+  --radius-xl: 28px;             /* modals, hero tiles, CTA band */
+
+  /* --- Elevation (BRAND §7): flat by default; overlay only for floating UI ---
+     DERIVED: BRAND names shadow-overlay without a value. */
+  --shadow-overlay: 0 1px 2px rgb(30 33 23 / 0.06), 0 10px 28px -10px rgb(30 33 23 / 0.22);
+
+  /* --- Motion (BRAND §11) --- */
+  --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Durations aren't a Tailwind theme namespace; use them as `duration-(--dur-fast)`. */
+:root {
+  --dur-fast: 150ms;    /* hover, press */
+  --dur-base: 220ms;    /* enter/exit, toggles */
+  --dur-slow: 320ms;    /* sheets, page transitions */
+  --stagger: 30ms;      /* list stagger, max 6 items */
+  --mat: 6px;           /* postcard photo mat (BRAND §3.4) */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 120ms;  /* instant-ish fades only */
+    --dur-slow: 120ms;
+    --stagger: 0ms;
+  }
+}
+
+/* --- Signature details (BRAND §3) --- */
+
+/* Passport stamp: small mono uppercase label with an outlined border. */
+@utility stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.5rem;
+  padding-inline: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs); /* 12px, smallest step of the scale */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-stamp);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Paper grain: barely visible texture for the landing hero and large empty
+   areas only. A 64px pre-rendered noise tile (no SVG filters). */
+@utility paper-grain {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.05;
+    background-image: url("data:image/png;base64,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");
+    background-size: 64px 64px;
+    /* fade out at the bottom so the texture never ends in a hard edge */
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+}
