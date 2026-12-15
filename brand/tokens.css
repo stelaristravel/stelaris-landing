@@ -95,6 +95,10 @@
 
   /* --- Motion (BRAND §11) --- */
   --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  /* v1.1: on-screen movement (route lines drawing, process steps). Strong ease-in-out, no overshoot. */
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  /* v1.1: card hover ("a touch of luxury"): a long, gliding ease-out that settles without overshoot. */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Durations aren't a Tailwind theme namespace; use them as `duration-(--dur-fast)`. */
@@ -102,8 +106,18 @@
   --dur-fast: 150ms;    /* hover, press */
   --dur-base: 220ms;    /* enter/exit, toggles */
   --dur-slow: 320ms;    /* sheets, page transitions */
+  --dur-lux-in: 600ms;  /* card hover, lifting (v1.1) */
+  --dur-lux-out: 420ms; /* card hover, settling back: faster than lifting */
   --stagger: 30ms;      /* list stagger, max 6 items */
   --mat: 6px;           /* postcard photo mat (BRAND §3.4) */
+
+  /* Elevation hooks (BRAND §7, v1.1), used as `shadow-(--shadow-tile)` etc. Rovai stays flat for now:
+     its v1.1 tile shadow is set when the tile references arrive. Stelaris (below) fills them in. */
+  --shadow-tile: none;          /* tiles and cards */
+  --shadow-tile-dark: none;     /* olive (dark) tiles */
+  --shadow-button: none;        /* primary button */
+  --shadow-button-hover: none;
+  --shadow-button-quiet: none;  /* secondary button */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -111,6 +125,8 @@
     --dur-fast: 1ms;
     --dur-base: 120ms;  /* instant-ish fades only */
     --dur-slow: 120ms;
+    --dur-lux-in: 120ms;
+    --dur-lux-out: 120ms;
     --stagger: 0ms;
   }
 }
@@ -152,5 +168,71 @@
     background-size: 64px 64px;
     /* fade out at the bottom so the texture never ends in a hard edge */
     mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+}
+
+/* ==========================================================================
+   STELARIS — alternate brand proposal (preview), BRAND.md §15.
+   Switched on with <html data-brand="stelaris">: in the app from Profile → Preferences → App brand,
+   on the landing from the settings button in the nav. It swaps color and elevation only; layout,
+   type, radii and motion stay the same. Matte navy instead of olive (the token *names* stay "olive"
+   so components don't change), a cool mist paper, champagne chips and a muted brass accent.
+   Contrast: ink-3 on paper ≈ 5:1, white on olive-600 ≈ 9:1.
+   ========================================================================== */
+@layer base {
+  :root[data-brand="stelaris"] {
+    --color-paper: #F1F2F4;
+    --color-surface: #FCFCFD;
+    --color-sunken: #E7EAEE;
+    --color-line: #DADEE4;
+    --color-line-strong: #C3C9D2;
+
+    --color-ink: #141A24;
+    --color-ink-2: #414957;
+    --color-ink-3: #5F6775;
+
+    --color-olive-50: #EEF1F5;
+    --color-olive-100: #DEE3EA;
+    --color-olive-200: #BFC9D6;
+    --color-olive-300: #97A6BA;
+    --color-olive-400: #6E819B;
+    --color-olive-500: #4D6180;
+    --color-olive-600: #34486A;   /* primary: matte navy */
+    --color-olive-700: #263857;
+    --color-olive-800: #1B2942;
+    --color-olive-900: #121C2F;
+
+    --color-clay: #9C7A4C;        /* muted brass accent */
+    --color-clay-50: #F3EDE3;
+    --color-sand: #E6E0D4;        /* champagne chips and photo mats */
+
+    --color-success: #3D6656;     --color-success-bg: #E0EBE5;
+    --color-info: #4A5D78;        --color-info-bg: #E3E8EF;
+    --color-advisory-1: #3D6656;
+
+    --shadow-card:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      -3px -3px 8px rgb(255 255 255 / 0.85),
+      0 1px 2px rgb(20 26 36 / 0.07),
+      3px 6px 8px -2px rgb(20 26 36 / 0.15);
+    --shadow-card-hover:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      -4px -4px 8px rgb(255 255 255 / 0.95),
+      0 2px 3px rgb(20 26 36 / 0.08),
+      4px 9px 8px -2px rgb(20 26 36 / 0.2);
+    --shadow-card-dark:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      -3px -3px 8px rgb(255 255 255 / 0.85),
+      0 1px 2px rgb(20 26 36 / 0.12),
+      3px 6px 8px -2px rgb(20 26 36 / 0.28);
+    --shadow-overlay: 0 16px 40px -16px rgb(20 26 36 / 0.24), 0 2px 6px rgb(20 26 36 / 0.06);
+    --shadow-lift: 0 6px 18px -10px rgb(20 26 36 / 0.2);
+    --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(20 26 36 / 0.22), 0 3px 6px -3px rgb(20 26 36 / 0.3);
+    --shadow-button-hover: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(20 26 36 / 0.24), 0 5px 8px -4px rgb(20 26 36 / 0.36);
+    --shadow-button-quiet: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(20 26 36 / 0.07);
+
+    /* Landing hooks → Stelaris elevation. */
+    --shadow-tile: var(--shadow-card);
+    --shadow-tile-dark: var(--shadow-card-dark);
   }
 }

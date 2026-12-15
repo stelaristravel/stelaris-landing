@@ -20,7 +20,7 @@ export function ItineraryList({
 }) {
   return (
     <ol className={cn('relative flex flex-col', dense ? 'gap-3' : 'gap-4', className)}>
-      <RouteLine orientation="vertical" className="absolute top-3 bottom-6 left-[11px]" />
+      <RouteLine orientation="vertical" className="rv-draw-y absolute top-3 bottom-6 left-[11px] [--d:200ms]" />
       {days.map((d, i) => (
         <li key={d.day} className="relative pl-9">
           <span className="absolute top-0 left-0 grid size-6 place-items-center rounded-full bg-olive-600 font-mono text-xs font-medium text-white tabular-nums">

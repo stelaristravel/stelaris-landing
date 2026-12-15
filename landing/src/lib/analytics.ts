@@ -4,6 +4,7 @@
 
 export type AnalyticsEvent =
   | 'waitlist_view_form'
+  | 'waitlist_popup_open'
   | 'waitlist_submit'
   | 'waitlist_success'
   | 'waitlist_error'

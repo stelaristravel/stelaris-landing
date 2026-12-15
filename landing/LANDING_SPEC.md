@@ -53,7 +53,17 @@ All sections use the 12-column bento grid from BRAND.md §7. Section spacing: 96
 - **Right:** primary button **Join the waitlist**, which scrolls to the hero form and focuses the email field.
 - **Mobile:** mark + compact “Join” button + menu icon. The menu opens a full-height sheet with the links.
 
-### 3.2 Hero (bento composition, `.paper-grain`)
+### 3.2 Hero (orbit composition, `.paper-grain`)
+*(v1.1, approved by Santiago, December 14, 2026: the left-copy / right-collage layout below is replaced by a centered “orbit” layout. The copy, the form and the fragments stay the same.)*
+
+- **Centered copy:** stamp, H1 on two lines (“Every trip, kept / in one *calm* place.”), sub, inline waitlist form. The proof line sits under the form, and in the lower-left corner from 1280px.
+- **Orbit:** the phone with the itinerary screen in the middle; around it, a tilted ring of curved trip cards (flight, passport, boarding pass, boat tour, lunch, insurance, postcards, stamps) turns slowly (one turn every 64s, pauses off screen). Cards behind the phone show their plain back. The ring is added once the page is idle; the phone is there from the first paint.
+- **Wide screens (1280px+):** the check-in alert (left) and the Santorini postcard with its stamp (right) are pinned beside the headline, each joined to the ring by a dashed route line; a circular stamp (“Plan · Keep · Follow · Every trip”) with the mark turns slowly at the top right.
+- **Mobile:** copy, form, then the phone and ring (the ring runs off both edges).
+- **Reduced motion:** the ring stands still; everything enters with a short fade.
+
+The original v1 layout, for reference:
+
 Left column (6–7 cols):
 - **Stamp:** `EARLY ACCESS`.
 - **H1 (Fraunces, 56–72px):** **Every trip, kept in one calm place.**

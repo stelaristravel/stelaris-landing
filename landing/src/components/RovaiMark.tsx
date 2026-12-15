@@ -13,10 +13,46 @@ type RovaiMarkProps = {
   title?: string
 }
 
-export function RovaiMark({ size = 32, className = 'text-olive-600', title }: RovaiMarkProps) {
+export function RovaiMark(props: RovaiMarkProps) {
+  // Brand preview (lib/brandPreview.ts): both marks are rendered; CSS shows the active brand's.
+  return (
+    <>
+      <RovaiCompass {...props} />
+      <StelarisMark {...props} />
+    </>
+  )
+}
+
+/**
+ * Stelaris mark (alternate proposal, BRAND §15): a four-point star in a fine ring.
+ * PLACEHOLDER: traced from the proposal screenshot; replace with the vector when it arrives.
+ */
+function StelarisMark({ size = 32, className = 'text-olive-600', title }: RovaiMarkProps) {
   const labelled = Boolean(title)
   return (
     <svg
+      data-brand-only="stelaris"
+      viewBox="0 0 100 100"
+      width={Math.max(size, 24)}
+      height={Math.max(size, 24)}
+      fill="none"
+      className={className}
+      role={labelled ? 'img' : undefined}
+      aria-hidden={labelled ? undefined : true}
+      aria-label={title}
+      focusable="false"
+    >
+      <circle cx="50" cy="50" r="46.2" stroke="currentColor" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+      <path d="M50 17C51.6 37 53 47 83 50C53 53 51.6 63 50 83C48.4 63 47 53 17 50C47 47 48.4 37 50 17Z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function RovaiCompass({ size = 32, className = 'text-olive-600', title }: RovaiMarkProps) {
+  const labelled = Boolean(title)
+  return (
+    <svg
+      data-brand-only="rovai"
       viewBox="0 0 100 100"
       width={Math.max(size, 24)}
       height={Math.max(size, 24)}

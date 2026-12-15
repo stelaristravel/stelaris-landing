@@ -18,18 +18,31 @@ export function BentoGrid({ className, children, ...rest }: ComponentProps<'div'
 }
 
 export type TileTone = 'surface' | 'sunken' | 'olive' | 'paper' | 'tint'
+export type TileWash = 'sand' | 'olive' | 'mist' | 'clay' | 'slate' | 'dark'
+
+const tileWashes: Record<TileWash, string> = {
+  sand: 'tile-wash tile-wash-sand',
+  olive: 'tile-wash tile-wash-olive',
+  mist: 'tile-wash tile-wash-mist',
+  clay: 'tile-wash tile-wash-clay',
+  slate: 'tile-wash tile-wash-slate',
+  dark: 'tile-wash tile-wash-dark',
+}
 
 const tileTones: Record<TileTone, string> = {
-  surface: 'bg-surface border-line text-ink',
-  paper: 'bg-paper border-line text-ink',
+  // Resting shadows are hooks (tokens.css): none for Rovai today, the card shadow for Stelaris.
+  surface: 'bg-surface border-line text-ink shadow-(--shadow-tile)',
+  paper: 'bg-paper border-line text-ink shadow-(--shadow-tile)',
   sunken: 'bg-sunken border-transparent text-ink',
-  olive: 'bg-olive-700 border-olive-700 text-white',
-  tint: 'bg-olive-50 border-olive-100 text-ink',
+  olive: 'bg-olive-700 border-olive-700 text-white shadow-(--shadow-tile-dark)',
+  tint: 'bg-olive-50 border-olive-100 text-ink shadow-(--shadow-tile)',
 }
 
 type BentoTileProps = HTMLAttributes<HTMLElement> & {
   as?: ElementType
   tone?: TileTone
+  /** Optional soft diffused color wash behind card content (index.css `.tile-wash-*`). */
+  wash?: TileWash
   /** lg (20px) for tiles and cards; xl (28px) for hero tiles and the CTA band. */
   radius?: 'lg' | 'xl'
   /** Inside tiles: 20–24px (BRAND.md §7). */
@@ -42,6 +55,7 @@ type BentoTileProps = HTMLAttributes<HTMLElement> & {
 export function BentoTile({
   as: Tag = 'div',
   tone = 'surface',
+  wash,
   radius = 'lg',
   padding = 'md',
   interactive = false,
@@ -58,6 +72,7 @@ export function BentoTile({
         padding === 'md' && 'p-5 md:p-6',
         padding === 'lg' && 'p-6 md:p-8',
         tileTones[tone],
+        wash && tileWashes[wash],
         interactive && tone !== 'olive' && 'hover:border-line-strong',
         className,
       )}

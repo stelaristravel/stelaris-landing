@@ -1,6 +1,7 @@
 import { Accordion } from '../components/Accordion'
 import { Section } from '../components/Section'
 import { SectionHeader } from '../components/SectionHeader'
+import { TextReveal } from '../components/TextReveal'
 import { CONTACT_EMAIL, faq } from '../content/copy'
 import { track } from '../lib/analytics'
 import { SECTION_IDS, mailto } from '../lib/links'
@@ -12,7 +13,13 @@ export function FAQ() {
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <SectionHeader id="faq-title" title={faq.title} />
-          <p className="mt-4 max-w-[34ch] text-base text-ink-2">
+          <TextReveal
+            as="p"
+            mode="scroll"
+            variant="block"
+            delay={160}
+            className="mt-4 max-w-[34ch] text-base text-ink-2"
+          >
             {faq.contactLead}{' '}
             <a
               href={mailto(CONTACT_EMAIL)}
@@ -21,7 +28,7 @@ export function FAQ() {
               {CONTACT_EMAIL}
             </a>
             .
-          </p>
+          </TextReveal>
         </div>
         <Accordion
           className="lg:col-span-8"

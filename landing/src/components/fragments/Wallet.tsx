@@ -1,7 +1,6 @@
-import { ChevronRight, ScanLine, Check } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { demo } from '../../content/copy'
 import { cn } from '../../lib/cn'
-import { Stamp } from '../Stamp'
 import { IconCircle } from './icons'
 
 type Doc = (typeof demo.wallet.docs)[number]
@@ -18,28 +17,6 @@ export function WalletRow({ doc, className }: { doc: Doc; className?: string }) 
         </p>
       </div>
       <ChevronRight aria-hidden className="size-4 shrink-0 text-ink-3" strokeWidth={1.5} />
-    </div>
-  )
-}
-
-/** The wallet list with a "Scan document" action and a recognized stamp. */
-export function WalletList({ count = 4 }: { count?: number }) {
-  return (
-    <div className="flex flex-1 flex-col">
-      <div className="flex flex-col divide-y divide-line">
-        {demo.wallet.docs.slice(0, count).map((d) => (
-          <WalletRow key={d.title} doc={d} className="py-1" />
-        ))}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
-        <span className="inline-flex h-9 items-center gap-2 rounded-md border border-line-strong bg-surface px-3 text-sm font-semibold text-ink">
-          <ScanLine className="size-4" strokeWidth={1.5} />
-          {demo.wallet.scan}
-        </span>
-        <Stamp tone="success" icon={<Check className="size-3" strokeWidth={2.25} />}>
-          {demo.wallet.recognized}
-        </Stamp>
-      </div>
     </div>
   )
 }

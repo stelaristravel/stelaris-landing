@@ -5,7 +5,14 @@ import { track } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { ROUTES } from '../lib/links'
 import { getFormSource } from '../lib/waitlistForm'
-import { EMAIL_PATTERN, submitWaitlist, type WaitlistEntry } from '../lib/waitlist'
+import {
+  detectContactType,
+  EMAIL_PATTERN,
+  submitWaitlist,
+  WAITLIST_JOINED_EVENT,
+  type ContactType,
+  type WaitlistEntry,
+} from '../lib/waitlist'
 import { Button } from './Button'
 import { Checkbox, Input, Select } from './Input'
 import { Sheet } from './Sheet'
@@ -28,23 +35,34 @@ type WaitlistInlineProps = {
   /** id for the email field (the nav and plan buttons focus the hero one). */
   inputId?: string
   tone?: 'default' | 'onDark'
+  /** Start on the email field when this form opens inside a dialog (the floating Join pop-up). */
+  autoFocus?: boolean
   className?: string
 }
 
 type Status = 'idle' | 'details' | 'loading' | 'success' | 'duplicate' | 'error'
 
-export function WaitlistInline({ source, inputId, tone = 'default', className }: WaitlistInlineProps) {
-  const [email, setEmail] = useState('')
+export function WaitlistInline({
+  source,
+  inputId,
+  tone = 'default',
+  autoFocus = false,
+  className,
+}: WaitlistInlineProps) {
+  const [contact, setContact] = useState('')
   const [consent, setConsent] = useState(false)
   const [firstName, setFirstName] = useState('')
   const [travelStyle, setTravelStyle] = useState('')
-  const [emailError, setEmailError] = useState<string | null>(null)
+  const [contactError, setContactError] = useState<string | null>(null)
   const [consentError, setConsentError] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>('idle')
-  const [submittedEmail, setSubmittedEmail] = useState('')
+  const [submitted, setSubmitted] = useState<{ contact: string; type: ContactType }>({
+    contact: '',
+    type: 'email',
+  })
 
   const rootRef = useRef<HTMLDivElement>(null)
-  const emailRef = useRef<HTMLInputElement>(null)
+  const contactRef = useRef<HTMLInputElement>(null)
   const consentRef = useRef<HTMLInputElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
   const retryRef = useRef<HTMLDivElement>(null)
@@ -86,7 +104,9 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
     const result = await submitWaitlist(entry)
     if (result.ok) {
       track('waitlist_success', { source: entry.source })
-      setSubmittedEmail(entry.email.trim())
+      window.dispatchEvent(new Event(WAITLIST_JOINED_EVENT))
+      const type = entry.contactType ?? detectContactType(entry.contact) ?? 'email'
+      setSubmitted({ contact: entry.contact.trim(), type })
       setStatus('success')
       return
     }
@@ -95,8 +115,8 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
       setStatus('duplicate')
     } else if (result.reason === 'invalid') {
       setStatus('idle')
-      setEmailError(waitlist.invalid)
-      emailRef.current?.focus()
+      setContactError(waitlist.invalid)
+      contactRef.current?.focus()
     } else {
       setStatus('error')
     }
@@ -105,10 +125,10 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (status === 'loading' || status === 'details') return
-    const emailOk = EMAIL_PATTERN.test(email.trim())
-    setEmailError(emailOk ? null : waitlist.invalid)
+    const contactType = detectContactType(contact)
+    setContactError(contactType ? null : waitlist.invalid)
     setConsentError(consent ? null : waitlist.more.consentRequired)
-    if (!emailOk) return emailRef.current?.focus()
+    if (!contactType) return contactRef.current?.focus()
     if (!consent) return consentRef.current?.focus()
     setStatus('details')
   }
@@ -116,8 +136,10 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
   /** Save or Skip in the optional step. The sheet closes, then the form goes into loading. */
   const finishDetails = (withDetails: boolean) => {
     if (status !== 'details') return
+    const contactType = detectContactType(contact) ?? undefined
     void send({
-      email: email.trim(),
+      contact: contact.trim(),
+      contactType,
       consent,
       source: source === 'hero' || source === 'final' ? getFormSource(source) : source,
       ...(withDetails && firstName.trim() ? { firstName: firstName.trim() } : {}),
@@ -125,12 +147,12 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
     })
   }
 
-  /** Back to the form without sending: the email is focused so it can be fixed. */
-  const changeEmail = () => {
+  /** Back to the form without sending: the contact field is focused so it can be fixed. */
+  const changeContact = () => {
     if (status !== 'details') return
     setStatus('idle')
     // After the sheet's exit (the dialog returns focus to the submit button first).
-    window.setTimeout(() => emailRef.current?.focus(), 260)
+    window.setTimeout(() => contactRef.current?.focus(), 260)
   }
 
   const loading = status === 'loading'
@@ -150,14 +172,19 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
         >
           <Icon
             aria-hidden
-            className={cn('mt-0.5 size-6 shrink-0', onDark ? 'text-olive-200' : status === 'success' ? 'text-success' : 'text-info')}
+            // Peak-end moment: the check is pressed onto the card like a stamp, just after it rises in.
+            className={cn(
+              'mt-0.5 size-6 shrink-0',
+              'animate-[stamp-press_280ms_var(--ease-soft)_140ms_both] motion-reduce:animate-[fade-in_var(--dur-slow)_var(--ease-soft)]',
+              onDark ? 'text-olive-200' : status === 'success' ? 'text-success' : 'text-info',
+            )}
             strokeWidth={1.75}
           />
           {status === 'success' ? (
             <div>
               <p className="font-display text-xl font-[450] tracking-(--tracking-heading)">{waitlist.successTitle}</p>
               <p className={cn('mt-1 text-base', onDark ? 'text-olive-100' : 'text-ink-2')}>
-                {waitlist.successBody(submittedEmail)}
+                {waitlist.successBody(submitted.contact, submitted.type === 'phone')}
               </p>
             </div>
           ) : (
@@ -175,22 +202,22 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
             consent under it. DOM order stays email → consent → button for keyboard users. */}
         <div className="flex flex-col gap-2.5 sm:grid sm:grid-cols-[1fr_auto] sm:items-start sm:gap-x-2.5 sm:gap-y-1">
           <Input
-            ref={emailRef}
+            ref={contactRef}
             id={inputId}
-            type="email"
-            name="email"
+            type="text"
+            name="contact"
             autoComplete="email"
-            inputMode="email"
+            data-autofocus={autoFocus || undefined}
             label={waitlist.emailLabel}
             labelHidden
             placeholder={waitlist.emailPlaceholder}
-            value={email}
+            value={contact}
             disabled={loading}
             onChange={(e) => {
-              setEmail(e.target.value)
-              if (emailError) setEmailError(null)
+              setContact(e.target.value)
+              if (contactError) setContactError(null)
             }}
-            error={emailError}
+            error={contactError}
             tone={tone}
             wrapperClassName="sm:col-start-1 sm:row-start-1"
             className="md:h-11"
@@ -243,8 +270,7 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
           </div>
         ) : (
           <p className={cn('mt-1 text-sm', onDark ? 'text-olive-100' : 'text-ink-3')}>
-            {waitlist.note}{' '}
-            {/* Where the email is collected, the policy is one click away. */}
+            {waitlist.note} {/* Where the email is collected, the policy is one click away. */}
             <a
               href={ROUTES.privacy}
               className={cn(
@@ -267,11 +293,11 @@ export function WaitlistInline({ source, inputId, tone = 'default', className }:
         closeLabel={waitlist.more.skip}
         description={
           <>
-            {waitlist.more.joiningAs} <span className="font-medium break-all text-ink">{email.trim()}</span>
+            {waitlist.more.joiningAs} <span className="font-medium break-all text-ink">{contact.trim()}</span>
             {' · '}
             <button
               type="button"
-              onClick={changeEmail}
+              onClick={changeContact}
               className="rounded-xs font-medium text-olive-600 underline decoration-olive-200 underline-offset-4 transition-colors duration-(--dur-fast) hover:decoration-olive-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-500"
             >
               {waitlist.more.changeEmail}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import { TextReveal } from './TextReveal'
 
 /**
  * Section heading block (BRAND.md §5): Fraunces 450, −0.02em, sentence case, balanced.
@@ -34,8 +35,13 @@ export function SectionHeader({
   return (
     <div className={cn('flex flex-col gap-4', align === 'center' && 'items-center text-center', className)}>
       {stamp && <div className="flex">{stamp}</div>}
-      <Heading
+      <TextReveal
+        as={Heading}
         id={id}
+        mode="scroll"
+        variant="words"
+        stagger={48}
+        duration={860}
         className={cn(
           'max-w-[22ch] [&_em]:italic',
           size === 'lg' ? 'text-3xl md:text-4xl lg:text-5xl' : 'text-2xl md:text-3xl',
@@ -43,9 +49,17 @@ export function SectionHeader({
         )}
       >
         {title}
-      </Heading>
+      </TextReveal>
       {lead && (
-        <p className={cn('max-w-[60ch] text-lg', onDark ? 'text-olive-50' : 'text-ink-2')}>{lead}</p>
+        <TextReveal
+          as="p"
+          mode="scroll"
+          variant="block"
+          delay={160}
+          className={cn('max-w-[60ch] text-lg', onDark ? 'text-olive-50' : 'text-ink-2')}
+        >
+          {lead}
+        </TextReveal>
       )}
     </div>
   )

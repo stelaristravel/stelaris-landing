@@ -2,8 +2,8 @@
 
 > **Document 1 of 3.** The single reference for how Rovai looks, sounds and behaves.
 > Used by `rovai/landing` and `rovai/prototype`. Values live in `brand/tokens.css` — this file explains them.
-> Owner: Santiago Arias (ADDSTRATEGIC) with María Paz (Rovai). Version 1.0 — December 8, 2026.
-> Status: **proposed direction, pending Paz’s approval** (see §11).
+> Owner: Santiago Arias (ADDSTRATEGIC) with María Paz (Rovai). Version 1.1 — December 14, 2026 (v1.0: December 8, 2026; changes in §14).
+> Status: **proposed direction, pending Paz’s approval** (see §13).
 
 ---
 
@@ -53,7 +53,7 @@ Rovai should feel like a **well-kept travel journal or a leather passport folder
 |---|---|
 | Calm, sober, warm | Loud, hype, “adventure awaits!” |
 | Olive, paper and ink | Teal/mint, ocean blue, neon, gradients |
-| Bento grid of tidy tiles | Floating glass cards, heavy shadows |
+| Bento grid of tidy tiles, with a touch of frosted glass over a textured page | Floating glass everywhere, heavy shadows, neon glows |
 | Serif headings + clean sans | Generic geometric sans everywhere |
 | Real, natural photos used sparingly | Wall-to-wall stock sunsets |
 | Hairlines, stamps, dashed route lines | 3D icons, emoji, colorful icon sets |
@@ -64,7 +64,8 @@ Rovai should feel like a **well-kept travel journal or a leather passport folder
 3. **Passport stamp.** Small mono uppercase labels with an outlined border (`.stamp`). Use them for statuses, tags and “Early access”.
 4. **Postcard photos.** Photos sit in a thin surface-colored mat (6px), `rounded-md`, sometimes with a stamp overlapping a corner.
 5. **Monospace for codes.** Use mono for confirmation numbers, flight codes, passport numbers (masked) and booking references.
-6. **Paper grain.** A barely visible texture (`.paper-grain`) on the landing hero and large empty areas only.
+6. **Paper grain.** *(v1.1)* The whole landing background carries a visible paper texture, so the page never reads as flat. It stays a texture, not a picture: low contrast, neutral (olive/ink tint only), never behind body text without a tile in between. Large empty areas may carry a slightly stronger grain than the rest.
+7. **Frosted tiles.** *(v1.1)* Some tiles are lightly frosted (see §7) so they stand apart from the textured page. One touch, not the default: solid surface tiles stay the majority.
 
 ---
 
@@ -173,15 +174,17 @@ The mark is a **compass rose with a location pin**, inside a fine ring, with the
   - Inside tiles: 20–24px.
   - Between tiles: 12–16px.
   - Between landing sections: 80–120px.
-- **Bento tiles:** `bg-surface border border-line rounded-lg`. No shadow at rest. Tile sizes are 1×1, 2×1, 1×2 and 2×2 on the grid. A screen should mix sizes, not show a row of identical cards.
-- **Hierarchy comes from size, position and whitespace, not from color or shadow.**
+- **Bento tiles:** `bg-surface border border-line rounded-lg`. Tile sizes are 1×1, 2×1, 1×2 and 2×2 on the grid. A screen should mix sizes, not show a row of identical cards.
+- **Tile contrast against the page** *(v1.1)*: because the page is textured, tiles must clearly separate from it. They may carry one soft, low resting shadow (`shadow-tile`, small offset, short blur, olive/ink tint, never a wide glow) on top of the hairline.
+- **Frosted tile** *(v1.1)*: a translucent surface (`surface` at roughly 70–85% opacity) with a backdrop blur of 12px or less, a hairline border (a light inner highlight is allowed) and `shadow-tile`. Use it for a few feature tiles per section, never for every tile, never stacked glass on glass, and never under long body text. Text on it must still pass WCAG AA against the worst background it can sit on. With `prefers-reduced-transparency`, frosted tiles fall back to the solid surface.
+- **Hierarchy comes first from size, position and whitespace;** color, the frosted finish and the resting shadow only support it.
 - **Radius:**
   - tiles and cards: `lg` (20px);
   - buttons, rows and photos: `md` (14px);
   - inputs: `sm` (10px);
   - chips and avatars: `full`;
   - modals and hero tiles: `xl` (28px).
-- **Elevation:** flat by default. `shadow-overlay` only for things that float: menus, sheets, dialogs, toasts and the swipe card.
+- **Elevation:** *(v1.1)* three levels. Flat for rows, chips and inline elements; `shadow-tile` for tiles and frosted tiles; `shadow-overlay` for things that float: menus, sheets, dialogs, pop-ups, toasts and the swipe card. New values go into `tokens.css` first (§2 rule).
 - **Breakpoints:** 360 · 390 (design base for mobile) · 768 · 1024 (sidebar appears) · 1280 · 1440.
 
 ---
@@ -259,7 +262,7 @@ Rovai speaks like **a well-traveled friend who keeps your papers in order**: cal
 
 ## 11. Motion
 
-Motion follows **Emil Kowalski’s principles**: fast, purposeful, never decorative.
+Motion follows **Emil Kowalski’s principles**: fast and purposeful. *(v1.1)* The landing is meant to feel interactive: every section has one interactive element or one scroll moment (see below), and that moment has a job: it shows a step, a state or how the product works.
 
 | Interaction | Spec |
 |---|---|
@@ -269,7 +272,12 @@ Motion follows **Emil Kowalski’s principles**: fast, purposeful, never decorat
 | **Press** | scale .98 |
 | **Lists** | stagger 30ms, max 6 items |
 | **Swipe card** | follows the finger or mouse with drag. Past the threshold it flies out with a slight rotation (±8°); below it, it springs back. Buttons trigger the same motion. Keyboard: ← discard, → keep |
-| **Reduced motion** | `prefers-reduced-motion` turns all of this into instant fades |
+| **Scroll reveal** *(v1.1)* | Sections and tiles enter as they come into view: fade + 8–16px rise, or a `clip-path` wipe for photos and route lines. Once per element; content is visible by default (no blank page without JavaScript) |
+| **Scroll sequence** *(v1.1)* | Step-by-step content (how it works, the trip timeline, the member process) can reveal one step at a time as the visitor scrolls, and the dashed route line can draw itself in step with the scroll. Scrolling back reverses it; nothing scroll-jacks the page |
+| **Pop-up** *(v1.1)* | Dialogs and pop-ups (including the waitlist pop-up) enter with fade + scale .96 → 1 in 220–320ms with `ease-soft`, from the center (desktop) or sliding up (mobile sheet); exit faster than they enter |
+| **Interactive moments** *(v1.1)* | Hover, tap, drag and toggles on product fragments (e.g. itinerary ↔ map, swipe card, timeline days) respond within 150ms; they must also work by keyboard |
+| **Properties** *(v1.1)* | `transform` and `opacity` first; `clip-path` for reveals; `backdrop-filter` only on frosted tiles and overlays, never animated. Still no bounce and no parallax |
+| **Reduced motion** | `prefers-reduced-motion` turns all of this into instant fades; scroll sequences show every step at once |
 
 ---
 
@@ -289,7 +297,7 @@ Motion follows **Emil Kowalski’s principles**: fast, purposeful, never decorat
 ## 13. Decisions & materials needed from Paz
 
 **To approve:**
-1. The “Field Notes” direction: olive + paper, bento grid, serif headings.
+1. The “Field Notes” direction: olive + paper, bento grid, serif headings, plus the v1.1 changes in §14 (textured page, frosted tiles, scroll and pop-up motion).
 2. Recoloring the logo from mint to olive.
 3. The fonts: Fraunces + Instrument Sans + JetBrains Mono.
 
@@ -302,3 +310,35 @@ Motion follows **Emil Kowalski’s principles**: fast, purposeful, never decorat
 9. Her vocabulary for trip statuses and the steps of the member process.
 10. Destinations and activities she wants featured, and one real (anonymized) trip to use as demo data.
 11. Premium agent hours and time zone (weekdays).
+
+---
+
+## 15. Alternate proposal: Stelaris (preview)
+
+The project team proposed a second brand, **Stelaris**, to compare against Rovai. Both live in the same code so they can be switched without keeping two copies.
+
+- **What changes:** the name, the mark (a four-point star in a fine ring), the colors and the elevation. Layout, type, radii and motion stay the same.
+- **Colors:** matte navy instead of olive (the token *names* stay `olive-*` so components don't change), a cool mist paper, champagne chips and photo mats, and a muted brass accent. Values in `tokens.css`, block `:root[data-brand="stelaris"]`. Contrast: ink-3 on paper ≈ 5:1, white on olive-600 ≈ 9:1.
+- **Elevation:** soft raised cards (`shadow-card`, a light top-left highlight plus a short ink shadow) and buttons with a small shadow, where Rovai stays flat.
+- **How to switch:** `<html data-brand="stelaris">`. In the app: Profile → Preferences → App brand. On the landing: the settings button at the top right of the nav (`SHOW_BRAND_SWITCH` in `landing/src/content/copy.ts`; review tool only, off before launch).
+- **Pending:** the Stelaris vector mark (the landing uses a trace from the proposal screenshot), and the decision on which proposal (or which parts of each) goes forward.
+
+---
+
+## 14. Changelog
+
+**v1.1 — December 14, 2026** (requested by Santiago Arias, pending Paz’s approval):
+- §15 (new): Stelaris, the alternate brand proposal, documented as a switchable preview.
+- §3: the “is / is not” row and signature details now allow a textured page background everywhere (Paper grain) and a touch of frosted glass on tiles (Frosted tiles). Glass everywhere and heavy shadows stay out.
+- §7: tiles may carry a soft resting shadow (`shadow-tile`) for contrast against the texture; new Frosted tile spec; elevation goes from two levels to three.
+- §11: the landing gets an interactive or scroll moment in every section; new rules for scroll reveal, scroll sequences, pop-ups and interactive moments; `clip-path` allowed for reveals. No bounce and no parallax still apply.
+- §11 motion set (approved by Santiago, December 14, 2026): one moment per section, listed in `landing/README.md` (Motion and accessibility). New curve `--ease-move` (`cubic-bezier(0.77, 0, 0.175, 1)`) for lines drawing on screen; stamps land with `stamp-press` (scale 1.22 → 1, no overshoot). A floating Join button opens the waitlist in a pop-up; it never opens by itself and hides after a sign-up.
+- §11 interactive sections (approved by Santiago, December 14, 2026): every section below the hero has a control the visitor can use (Features tiles are working demos, How it works is a clickable, self-playing walkthrough, Two ways points to a plan, a flip postcard in About, hold-to-reveal in Trust). List in `landing/README.md`. Content swaps rise 6 px with a 2 px blur; press-and-hold fills over 1 s and snaps back in 200 ms.
+- §11 hover and scroll-linked motion (approved by Santiago, December 14, 2026): cards lift 4px on hover (pointer devices only, 150ms); a dashed reading-progress route under the nav; headings, Features tiles and the final band finish arriving in step with the scroll, the hero collage settles back as it leaves. Transform only for anything with text (no fading text); no parallax. List in `landing/README.md`.
+- §15: the alternate proposal is named **Stelaris** (earlier spelled Estelaris).
+- §11 hover, "a touch of luxury" (Santiago, December 14, 2026): card hover is slower and gliding instead of 150ms: 600ms in, 420ms out, `--ease-lux` (`cubic-bezier(0.16, 1, 0.3, 1)`); cards lift 6px. Press feedback stays at 150ms.
+- New section, Reviews (approved by Santiago, December 14, 2026): a gliding row of review cards that eases to a stop on hover, with a Pause button. Its reviews are **samples** marked "Sample" on every card until real reviews (with permission) replace them; invented reviews are never shown as real.
+- Hero “orbit” (approved by Santiago, December 14, 2026; LANDING_SPEC §3.2): centered copy and form, the itinerary phone inside a tilted ring of curved trip cards that turns slowly (64s a turn, CSS only, paused off screen), pinned notes joined by dashed route lines and a slowly turning circular stamp. Adapted to the brand: Fraunces, paper and olive, real demo fragments, no bounce, no invented user counts or faces. A slow, continuous turn is allowed here as the hero's one decorative motion; reduced motion stops it.
+- Concrete values (`shadow-tile`, blur, grain strength) are set in `tokens.css` when each change is built, from the references Santiago sends per area.
+
+**v1.0 — December 8, 2026:** first version.

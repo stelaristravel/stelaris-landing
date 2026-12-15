@@ -1,6 +1,6 @@
-@import "./styles/fonts.css";
-@import "tailwindcss";
-@import "../../brand/tokens.css";
+@import './styles/fonts.css';
+@import 'tailwindcss';
+@import '../../brand/tokens.css';
 
 /* Base styles. Values come from brand/tokens.css only (BRAND.md §1). */
 @layer base {
@@ -17,6 +17,8 @@
   }
 
   body {
+    position: relative;
+    isolation: isolate;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -25,6 +27,46 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Page horizon gradient colors per brand: warm olive/sage for Rovai (default),
+     cool periwinkle-lavender for Stelaris. */
+  :root {
+    --bg-horizon-core: rgb(128 142 82 / 0.3);
+    --bg-horizon-mid: rgb(196 204 156 / 0.24);
+    --bg-horizon-side: rgb(168 178 122 / 0.2);
+  }
+
+  :root[data-brand='stelaris'] {
+    --bg-horizon-core: rgb(144 152 246 / 0.34);
+    --bg-horizon-mid: rgb(174 181 252 / 0.16);
+    --bg-horizon-side: rgb(156 164 248 / 0.22);
+  }
+
+  /* Soft curved horizon gradient across the page (reference 2), keeping the paper-grain
+     texture layered cleanly right on top so the tactile feel stays intact everywhere. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(128% 76% at 50% 6%, var(--color-paper) 46%, transparent 86%),
+      radial-gradient(118% 62% at 50% 106%, var(--bg-horizon-core) 0%, var(--bg-horizon-mid) 44%, transparent 78%),
+      radial-gradient(62% 50% at 8% 96%, var(--bg-horizon-side) 0%, transparent 72%),
+      radial-gradient(62% 50% at 92% 96%, var(--bg-horizon-side) 0%, transparent 72%);
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url('data:image/png;base64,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');
+    background-size: 64px 64px;
   }
 
   h1,
@@ -41,6 +83,16 @@
     text-wrap: pretty;
   }
 
+  /* Brand preview (lib/brandPreview.ts): elements that belong to one proposal only. */
+  [data-brand-only='stelaris'],
+  :root[data-brand='stelaris'] [data-brand-only='rovai'] {
+    display: none;
+  }
+
+  :root[data-brand='stelaris'] [data-brand-only='stelaris'] {
+    display: revert;
+  }
+
   ::selection {
     background-color: var(--color-olive-200);
     color: var(--color-ink);
@@ -53,7 +105,7 @@
   }
 
   button,
-  [role="button"] {
+  [role='button'] {
     cursor: pointer;
   }
 
@@ -88,6 +140,18 @@ html:has(dialog[open]) {
   }
 }
 
+/* Pop-up (BRAND §11, v1.1): fade + scale .96 → 1 from the trigger's corner. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.pop-in {
+  animation: pop-in var(--dur-base) var(--ease-soft) both;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -111,21 +175,996 @@ html:has(dialog[open]) {
 /* Scroll reveal for short lists (Features tiles, How it works steps, Plans cards).
    useReveal() sets data-reveal="animate" on the container just before it scrolls into view;
    containers already on screen at load get "static" and never animate. Max 6 items. */
-[data-reveal="animate"] [data-reveal-item] {
+[data-reveal='animate'] [data-reveal-item] {
   --rise: 6px;
   animation: rise-in var(--dur-slow) var(--ease-soft) both;
   animation-delay: calc(var(--i, 0) * 30ms);
 }
 
+/* ==========================================================================
+   v1.1 motion moments (BRAND §11). Each section gets its own moment, not one uniform fade:
+   papers dropping (Problem), a route drawing step by step (How it works), stamps landing and
+   notifications arriving (Features, hero), two paths meeting (Two ways), a photo being placed
+   (About), a route drawn across the final band. Only transform/opacity (individual `translate`,
+   `scale`, `rotate` properties) and clip-path. All of it runs once, under a container that
+   useReveal() switched to data-reveal="animate"; anything else stays visible and still.
+   Per-element timing: --d (delay). Reduced motion: a short fade, no travel, no delays.
+   ========================================================================== */
+
+/* A stamp pressed onto paper: lands from slightly larger, no overshoot. */
+@keyframes stamp-press {
+  from {
+    opacity: 0;
+    scale: 1.22;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+/* A push notification arriving. */
+@keyframes notify-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.97;
+  }
+}
+
+/* A loose paper dropped on the table: falls a little and settles at its own tilt. */
+@keyframes paper-drop {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+    rotate: var(--drop-from, 4deg);
+  }
+}
+
+/* A photo placed by hand: settles from a stronger tilt. */
+@keyframes photo-place {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    rotate: -4deg;
+    scale: 0.98;
+  }
+}
+
+/* Route lines drawing themselves (clip-path keeps the dash pattern intact). */
+@keyframes draw-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes from-side {
+  from {
+    opacity: 0;
+    translate: var(--from-x, 0) var(--from-y, 8px);
+  }
+}
+
+/* One soft ring from the "new" dot, once: something just arrived. */
+@keyframes ping-once {
+  from {
+    opacity: 0.55;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+[data-reveal='animate'] .rv-rise {
+  --rise: 8px;
+  animation: rise-in var(--dur-slow) var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal='animate'] .rv-stamp {
+  animation: stamp-press 280ms var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal='animate'] .rv-pop {
+  animation: pop-in var(--dur-slow) var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal='animate'] .rv-notify {
+  animation: notify-in 380ms var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal='animate'] .rv-drop {
+  animation: paper-drop 520ms var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal='animate'] .rv-place {
+  animation: photo-place 560ms var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal='animate'] .rv-draw-x {
+  animation: draw-x 520ms var(--ease-move) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal='animate'] .rv-draw-y {
+  animation: draw-y 520ms var(--ease-move) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Two paths meeting: from the sides on wide screens, from below when stacked. */
+[data-reveal='animate'] .rv-side {
+  animation: from-side 480ms var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (min-width: 768px) {
+  .rv-side {
+    --from-y: 0px;
+  }
+
+  .rv-side-l {
+    --from-x: -24px;
+  }
+
+  .rv-side-r {
+    --from-x: 24px;
+  }
+}
+
+/* Hero, on load (above the fold, so no scroll trigger): the same moments on a fixed schedule. */
+.enter-stamp {
+  animation: stamp-press 280ms var(--ease-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.enter-notify {
+  animation: notify-in 380ms var(--ease-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.enter-place {
+  animation: photo-place 560ms var(--ease-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.ping-once {
+  animation: ping-once 900ms var(--ease-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Floating CTA: rises in when the hero form leaves the screen, drops out faster than it came. */
+.float-cta {
+  transition:
+    translate var(--dur-slow) var(--ease-soft),
+    scale var(--dur-base) var(--ease-soft),
+    opacity var(--dur-base) var(--ease-soft),
+    background-color var(--dur-fast) ease;
+}
+
+.float-cta[data-shown='false'] {
+  translate: 0 16px;
+  scale: 0.96;
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: var(--dur-base), var(--dur-base), 150ms, var(--dur-fast);
+}
+
+/* ==========================================================================
+   Interactive demos (v1.1). State changes re-mount the element (React `key`) to replay these.
+   ========================================================================== */
+
+/* Map route drawing itself: a solid mask path runs its dash offset from 1 to 0. */
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.route-draw {
+  stroke-dasharray: 1;
+  animation: route-draw 700ms var(--ease-move) both;
+}
+
+/* Map pins land after the route reaches them. */
+@keyframes pin-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+.pin-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pop 260ms var(--ease-soft) both;
+}
+
+/* Content swapped by a control (days, views, steps): a short rise with a whisper of blur
+   so the old and new states read as one change (Emil: blur bridges a crossfade). */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    filter: blur(2px);
+  }
+}
+
+.swap-in {
+  animation: swap-in 260ms var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.stamp-in {
+  animation: stamp-press 280ms var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.notify-now {
+  animation: notify-in 380ms var(--ease-soft) both;
+}
+
+/* A document scanner line, back and forth while "scanning". */
+@keyframes scan-line {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 var(--scan-h, 56px);
+  }
+}
+
+.scan-line {
+  animation: scan-line 700ms var(--ease-move) infinite alternate;
+}
+
+/* Autoplay progress under the current step (linear: it's time passing). */
+@keyframes progress-fill {
+  from {
+    scale: 0 1;
+  }
+}
+
+.progress-fill {
+  transform-origin: left;
+  animation: progress-fill var(--dur-step, 5s) linear both;
+}
+
+.progress-fill[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+/* Hold to reveal (Trust): slow, linear fill while held; fast snap back on release. */
+.hold-fill {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 200ms var(--ease-soft);
+}
+
+.hold-button[data-holding='true'] .hold-fill {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1000ms linear;
+}
+
+/* Postcard flip (About). */
+.flip-card {
+  transform-style: preserve-3d;
+  transition: rotate 640ms var(--ease-move);
+}
+
+.flip-card[data-flipped='true'] {
+  rotate: y 180deg;
+}
+
+.flip-face {
+  backface-visibility: hidden;
+}
+
+.flip-back {
+  rotate: y 180deg;
+}
+
 /* Reduced motion: no travel, no stagger, a short fade (--dur-slow drops to 120ms in tokens.css). */
 @media (prefers-reduced-motion: reduce) {
   .enter,
-  [data-reveal="animate"] [data-reveal-item] {
+  .pop-in,
+  .enter-stamp,
+  .enter-notify,
+  .enter-place,
+  [data-reveal='animate'] [data-reveal-item],
+  [data-reveal='animate'] :is(.rv-rise, .rv-stamp, .rv-pop, .rv-notify, .rv-drop, .rv-place, .rv-side) {
     animation-name: fade-in;
     animation-delay: 0ms;
+  }
+
+  [data-reveal='animate'] :is(.rv-draw-x, .rv-draw-y),
+  .ping-once,
+  .route-draw,
+  .scan-line {
+    animation: none;
+  }
+
+  .pin-pop,
+  .swap-in,
+  .stamp-in,
+  .notify-now {
+    animation-name: fade-in;
+    animation-delay: 0ms;
+  }
+
+  .progress-fill {
+    animation: none;
+  }
+
+  /* No 3D turn: the faces swap with a fade. */
+  .flip-card {
+    transition: none;
+  }
+
+  .flip-card[data-flipped='true'] {
+    rotate: none;
+  }
+
+  .flip-card .flip-face {
+    backface-visibility: visible;
+    rotate: none;
+    transition: opacity var(--dur-base) ease;
+  }
+
+  .flip-card[data-flipped='true'] .flip-front,
+  .flip-card[data-flipped='false'] .flip-back {
+    opacity: 0;
+  }
+
+  .float-cta,
+  .float-cta[data-shown='false'] {
+    translate: none;
+    scale: none;
+    transition: opacity var(--dur-base) var(--ease-soft);
   }
 
   .enter-rise {
     animation: none;
   }
+}
+
+/* ==========================================================================
+   v1.1 hover and scroll-linked motion (BRAND §11).
+   Hover: only where a pointer can hover (no sticky hover on touch). Slow and gliding by request
+   ("a touch of luxury"): 600ms in, 420ms out, --ease-lux. Cards lift 6px; papers straighten;
+   trust icons nod. Movement only without reduced motion; the border
+   colour change stays for everyone.
+   Scroll-linked: CSS scroll-driven animations (animation-timeline), so they run off the main
+   thread and simply follow the scroll: scrolling back reverses them, nothing hijacks the page.
+   Browsers without support keep the once-only reveals above. No parallax: nothing moves at a
+   different speed from the page, things only finish arriving or start leaving.
+   All keyframes give only a `from` (or `to`) state, so the resting value (and any hover value)
+   always comes from the element itself.
+   ========================================================================== */
+
+/* Cards that lift on hover (Plans, Two ways). Hover has "a touch of luxury" (v1.1): a slow,
+   gliding lift (600ms, --ease-lux) that settles back a little faster (420ms) when the pointer
+   leaves. The resting rule holds the leaving timing, :hover the arriving one. One transition list
+   for everything these cards animate, so a hover never cancels the selection scale or the flash. */
+.lift {
+  transition-property: translate, scale, opacity, box-shadow, border-color;
+  transition-duration: var(--dur-lux-out), var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-lux-out);
+  transition-timing-function: var(--ease-lux), var(--ease-soft), var(--ease-soft), var(--ease-soft), var(--ease-lux);
+}
+
+/* Features tiles hold working demos: they don't move under the pointer, only their edge darkens. */
+.tile-hover {
+  transition: border-color var(--dur-lux-out) var(--ease-lux);
+}
+
+.trust-icon {
+  transition:
+    scale var(--dur-lux-out) var(--ease-lux),
+    rotate var(--dur-lux-out) var(--ease-lux);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lift:not(.bg-olive-700):hover,
+  .tile-hover:not(.bg-olive-700):hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .lift:hover,
+  .tile-hover:hover {
+    transition-duration: var(--dur-lux-in), var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-lux-in);
+  }
+
+  .trust-item:hover .trust-icon {
+    transition-duration: var(--dur-lux-in);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    translate: 0 -6px;
+  }
+
+  /* Problem: hovering a scattered paper picks it up, straight and a little higher. The tidy
+     cascade delays each paper; a hover answers at once, with the same slow glide. */
+  .paper-lift:hover {
+    rotate: 0deg;
+    translate: 0 -8px;
+    border-color: var(--color-line-strong);
+    transition-delay: 0ms !important;
+    transition-duration: var(--dur-lux-in) !important;
+    transition-timing-function: var(--ease-lux) !important;
+  }
+
+  .trust-item:hover .trust-icon {
+    scale: 1.12;
+    rotate: -8deg;
+  }
+}
+
+/* Reading progress: a dashed route under the nav that draws itself as the page is read. */
+.scroll-route {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  /* Both ends are given: clip-path doesn't interpolate to its default `none`. */
+  @keyframes route-progress {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .scroll-route {
+    display: block;
+    animation: route-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Text never fades with the scroll: stopping halfway would leave it washed out. These
+       moments only move and scale; opacity is kept for the hero collage leaving. */
+
+    /* Section headings rise into place as they come up the screen. */
+    @keyframes heading-arrive {
+      from {
+        translate: 0 48px;
+      }
+    }
+
+    .sl-head {
+      animation: heading-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+
+    /* Features tiles grow into place one by one, each with its own scroll position: the stagger
+       comes from the layout, not from delays. Replaces their once-only reveal. */
+    @keyframes tile-arrive {
+      from {
+        scale: 0.92;
+        translate: 0 56px;
+      }
+    }
+
+    .sl-tile,
+    [data-reveal] [data-reveal-item].sl-tile {
+      animation: tile-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* Hero collage settles back as the page moves on. */
+    @keyframes hero-leave {
+      to {
+        opacity: 0.35;
+        scale: 0.94;
+      }
+    }
+
+    .sl-out {
+      animation: hero-leave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Final band opens out to full size as it arrives. */
+    @keyframes band-arrive {
+      from {
+        scale: 0.9;
+      }
+    }
+
+    .sl-band {
+      animation: band-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+/* Reviews marquee (v1.1): two copies of the list in one track; moving the track left by half its
+   width (one copy) loops without a seam. ~45px a second: slow enough to read a card as it passes.
+   The edges fade into the page. JS (Reviews.tsx) only eases the playback rate on hover. */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  padding-block: 12px; /* room for a hovered card to lift without being clipped */
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 90s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No movement: a plain horizontal scroller with one copy of the list, cards snapping into place. */
+  .marquee-track {
+    animation: none;
+    padding-inline: 16px;
+  }
+
+  .marquee-copy,
+  .marquee-control {
+    display: none;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    mask-image: none;
+  }
+
+  .marquee-track li {
+    scroll-snap-align: start;
+  }
+}
+
+/* ==========================================================================
+   Hero orbit (v1.1). The itinerary phone in a tilted ring of curved trip cards (OrbitScene),
+   pinned notes joined to it by dashed route lines, and a slowly turning circular stamp.
+   The ring turns with one CSS animation on a single element (compositor only) and pauses off
+   screen. Entrances use --ease-soft, no bounce (BRAND §11). Reduced motion: everything still,
+   the ring shown at rest.
+   ========================================================================== */
+
+.orbit {
+  --orbit-s: 0.6;
+  position: relative;
+  height: calc(560px * var(--orbit-s));
+  /* The phone runs past the bottom of the hero: fade it into the page instead of a hard cut. */
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+
+@media (min-width: 768px) {
+  .orbit {
+    --orbit-s: 0.75;
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbit {
+    --orbit-s: 0.96;
+  }
+}
+
+@media (min-width: 1280px) {
+  .orbit {
+    --orbit-s: 1;
+  }
+}
+
+.orbit-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--orbit-s));
+  transform-origin: 50% 0;
+  pointer-events: none;
+  /* Seen a little from below and to the right, like the reference. */
+  perspective: 1900px;
+  perspective-origin: 560px 330px;
+}
+
+.orbit-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.orbit-phone {
+  position: absolute;
+  top: 20px;
+  left: 366px;
+  transform: translateZ(0);
+  animation: orbit-rise 1.2s var(--ease-soft) 0.25s both;
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 244px;
+  left: 500px;
+  transform-style: preserve-3d;
+  animation: orbit-arrive 1.4s var(--ease-soft) both;
+}
+
+.orbit-tilt {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: rotateX(14deg) rotateZ(-2.5deg);
+}
+
+.orbit-spin {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: orbit-turn 64s linear infinite;
+}
+
+.orbit[data-paused='true'] .orbit-spin {
+  animation-play-state: paused;
+}
+
+/* The route the cards travel on: a dashed olive ring, back half only (the front would cut the phone). */
+.orbit-path {
+  position: absolute;
+  border: 1.5px dashed var(--color-olive-500);
+  border-radius: 50%;
+  opacity: 0.5;
+  transform: translateY(24px) rotateX(90deg);
+  clip-path: inset(0 0 50% 0);
+  animation: fade-in 1.2s var(--ease-soft) 0.2s both;
+}
+
+.orbit-strip {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.orbit-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  animation: fade-in 0.9s var(--ease-soft) both;
+}
+
+.orbit-back {
+  transform: rotateY(180deg);
+  background: var(--color-sunken);
+}
+
+/* After the half turn the strip's own left edge is on the viewer's right. */
+.orbit-back[data-edge='start'] {
+  border-radius: 0 14px 14px 0;
+}
+
+.orbit-back[data-edge='end'] {
+  border-radius: 14px 0 0 14px;
+}
+
+.orbit-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+@keyframes orbit-turn {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes orbit-rise {
+  from {
+    translate: 0 64px;
+  }
+}
+
+@keyframes orbit-arrive {
+  from {
+    translate: 0 56px;
+    scale: 0.8;
+  }
+}
+
+/* Pinned notes beside the headline (xl+). */
+.hero-note-l {
+  rotate: -5deg;
+  animation: note-in-l 1s var(--ease-soft) 1s both;
+}
+
+.hero-note-r {
+  rotate: 6deg;
+  animation: note-in-r 1s var(--ease-soft) 1.15s both;
+}
+
+@keyframes note-in-l {
+  from {
+    opacity: 0;
+    translate: -24px 16px;
+    rotate: -12deg;
+  }
+}
+
+@keyframes note-in-r {
+  from {
+    opacity: 0;
+    translate: 24px 16px;
+    rotate: 12deg;
+  }
+}
+
+/* A slow drift so the notes feel pinned, not printed. 4px, never more. */
+.hero-float {
+  animation: note-float 7s ease-in-out 2.2s infinite;
+}
+
+.hero-float-b {
+  animation-duration: 8s;
+  animation-delay: 2.6s;
+}
+
+@keyframes note-float {
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+.hero-wire {
+  /* Counter the note's tilt so the line falls straight toward the ring. */
+  overflow: visible;
+  animation: wire-draw 1.1s var(--ease-move) var(--wire-delay, 1.6s) both;
+}
+
+.hero-note-l .hero-wire {
+  rotate: 5deg;
+}
+
+.hero-note-r .hero-wire {
+  rotate: -6deg;
+}
+
+.hero-wire-base {
+  stroke: var(--color-olive-500);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+}
+
+/* A short solid segment travels the route now and then: a trip moving along. */
+.hero-wire-pulse {
+  stroke: var(--color-olive-600);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 8 200;
+  stroke-dashoffset: 8;
+  opacity: 0;
+  animation: wire-pulse 6s var(--ease-move) calc(var(--wire-delay, 1.6s) + 1.2s) infinite;
+}
+
+.hero-wire-pin {
+  fill: var(--color-surface);
+  stroke: var(--color-olive-600);
+  stroke-width: 1.5;
+}
+
+@keyframes wire-draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes wire-pulse {
+  0% {
+    stroke-dashoffset: 8;
+    opacity: 0;
+  }
+  8%,
+  50% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+/* Proof line in the lower-left corner (xl). */
+.hero-corner {
+  animation: rise-in var(--dur-slow) var(--ease-soft) 1.3s both;
+}
+
+.hero-badge {
+  animation: pop-in 0.9s var(--ease-soft) 0.9s both;
+}
+
+.hero-badge-turn {
+  animation: orbit-badge 40s linear infinite;
+}
+
+@keyframes orbit-badge {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-phone,
+  .orbit-ring,
+  .hero-wire,
+  .hero-float,
+  .hero-badge-turn {
+    animation: none;
+  }
+
+  .orbit-spin {
+    animation: none;
+    transform: rotateY(-6deg);
+  }
+
+  .hero-wire-pulse {
+    display: none;
+  }
+
+  .orbit-face,
+  .orbit-path,
+  .hero-note-l,
+  .hero-note-r,
+  .hero-corner,
+  .hero-badge {
+    animation: fade-in var(--dur-slow) var(--ease-soft) both;
+  }
+}
+
+/* ==========================================================================
+   Luxury text reveal (Hero on load + section headings & copy on scroll).
+   Uses --ease-lux (cubic-bezier(0.16, 1, 0.3, 1)): soft focus pull (blur -> 0)
+   with a gentle upward glide and opacity. Visible by default in SSR/no-JS.
+   ========================================================================== */
+@keyframes tx-lux-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--tx-y, 0.28em);
+    filter: blur(var(--tx-blur, 8px));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0px);
+  }
+}
+
+.tx-word {
+  display: inline-block;
+}
+
+/* Scroll-triggered text starts hidden only after JS marks it ready (never in SSR/no-JS). */
+[data-tx='ready'] .tx-word,
+.tx-block[data-tx='ready'] {
+  opacity: 0;
+  translate: 0 var(--tx-y, 0.28em);
+  filter: blur(var(--tx-blur, 8px));
+}
+
+[data-tx='play'] .tx-word {
+  animation: tx-lux-in var(--tx-dur, 880ms) var(--ease-lux)
+    calc(var(--tx-delay, 0ms) + var(--wi, 0) * var(--tx-stagger, 48ms)) both;
+}
+
+.tx-block[data-tx='play'] {
+  --tx-y: 12px;
+  --tx-blur: 6px;
+  animation: tx-lux-in var(--tx-dur, 820ms) var(--ease-lux) var(--tx-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tx='ready'] .tx-word,
+  .tx-block[data-tx='ready'] {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+
+  [data-tx='play'] .tx-word,
+  .tx-block[data-tx='play'] {
+    animation: fade-in var(--dur-base) ease both;
+    animation-delay: 0ms;
+  }
+}
+
+/* ==========================================================================
+   Soft card aura washes ("a study in colour" reference, dialed down to airy
+   watercolor tints). Layered via ::before inside isolated BentoTiles so text
+   and interactive demos remain razor-sharp with full contrast.
+   ========================================================================== */
+.tile-wash {
+  isolation: isolate;
+}
+
+.tile-wash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--tile-wash-bg);
+}
+
+/* 01 · sand / warm ochre */
+.tile-wash-sand {
+  --tile-wash-bg:
+    radial-gradient(78% 92% at 18% 22%, rgb(228 192 132 / 0.24) 0%, rgb(228 192 132 / 0.09) 46%, transparent 78%),
+    radial-gradient(64% 72% at 86% 84%, rgb(228 216 191 / 0.26) 0%, transparent 74%);
+}
+
+/* 02 · olive / soft sage */
+.tile-wash-olive {
+  --tile-wash-bg:
+    radial-gradient(76% 94% at 80% 24%, rgb(134 150 92 / 0.17) 0%, rgb(134 150 92 / 0.06) 48%, transparent 78%),
+    radial-gradient(66% 74% at 16% 82%, rgb(201 207 166 / 0.24) 0%, transparent 74%);
+}
+
+/* 03 · mist / soft pearl */
+.tile-wash-mist {
+  --tile-wash-bg:
+    radial-gradient(84% 90% at 50% 18%, rgb(202 209 224 / 0.24) 0%, rgb(202 209 224 / 0.08) 50%, transparent 80%),
+    radial-gradient(64% 68% at 82% 86%, rgb(226 222 211 / 0.26) 0%, transparent 76%);
+}
+
+/* 04 · clay / soft blush */
+.tile-wash-clay {
+  --tile-wash-bg:
+    radial-gradient(76% 90% at 22% 76%, rgb(216 160 134 / 0.2) 0%, rgb(216 160 134 / 0.07) 48%, transparent 78%),
+    radial-gradient(64% 72% at 84% 20%, rgb(236 214 198 / 0.24) 0%, transparent 74%);
+}
+
+/* 05 · slate / soft periwinkle */
+.tile-wash-slate {
+  --tile-wash-bg:
+    radial-gradient(76% 92% at 78% 26%, rgb(138 152 232 / 0.17) 0%, rgb(138 152 232 / 0.06) 48%, transparent 78%),
+    radial-gradient(62% 70% at 18% 84%, rgb(186 196 244 / 0.2) 0%, transparent 74%);
+}
+
+/* Dark olive cards (e.g. Member plan, Team tile): gentle luminous mist */
+.tile-wash-dark {
+  --tile-wash-bg:
+    radial-gradient(78% 88% at 82% 18%, rgb(201 207 166 / 0.16) 0%, rgb(201 207 166 / 0.05) 48%, transparent 76%),
+    radial-gradient(66% 74% at 16% 88%, rgb(162 174 240 / 0.1) 0%, transparent 74%);
 }

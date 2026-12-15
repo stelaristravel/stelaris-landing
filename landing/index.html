@@ -10,6 +10,18 @@
     />
     <meta name="theme-color" content="#f6f4ee" />
 
+    <!-- Brand preview (src/lib/brandPreview.ts): apply the saved proposal before first paint. -->
+    <script>
+      try {
+        // 'estelaris' is the proposal's earlier spelling: keep a saved choice working.
+        if (localStorage.getItem('rovai.brand') === 'estelaris') localStorage.setItem('rovai.brand', 'stelaris')
+        if (localStorage.getItem('rovai.brand') === 'stelaris') {
+          document.documentElement.dataset.brand = 'stelaris'
+          document.querySelector('meta[name="theme-color"]').content = '#F1F2F4'
+        }
+      } catch (e) {}
+    </script>
+
     <!-- Icons from the Rovai mark (interim trace; replace with Paz's vector, BRAND.md s6). -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />

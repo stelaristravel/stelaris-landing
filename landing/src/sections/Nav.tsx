@@ -4,8 +4,10 @@ import { Button, IconButton } from '../components/Button'
 import { Container } from '../components/Section'
 import { RovaiWordmarkInline } from '../components/RovaiMark'
 import { Sheet } from '../components/Sheet'
-import { cta, nav } from '../content/copy'
+import { BrandSwitch } from '../components/BrandSwitch'
+import { SHOW_BRAND_SWITCH, cta, nav } from '../content/copy'
 import { track } from '../lib/analytics'
+import { RouteLine } from '../components/RouteLine'
 import { cn } from '../lib/cn'
 import { focusWaitlistForm } from '../lib/waitlistForm'
 import { SECTION_IDS } from '../lib/links'
@@ -43,6 +45,11 @@ export function Nav() {
           scrolled ? 'opacity-100' : 'opacity-0',
         )}
       />
+      {/* Reading progress (BRAND §11 scroll sequence): the dashed route under the nav draws itself as
+          the page is read, and rubs out when scrolling back. CSS scroll-driven (.scroll-route). */}
+      <div aria-hidden className="scroll-route pointer-events-none absolute inset-x-0 bottom-0 h-[2px]">
+        <RouteLine className="block" />
+      </div>
       <Container className="flex h-16 items-center justify-between gap-6">
         <a
           href={`#${SECTION_IDS.hero}`}
@@ -74,6 +81,7 @@ export function Nav() {
           <Button className="px-4 lg:hidden" onClick={() => join('nav_mobile')}>
             {cta.primaryShort}
           </Button>
+          {SHOW_BRAND_SWITCH && <BrandSwitch />}
           <IconButton label={nav.menuOpen} className="lg:hidden" onClick={() => setMenuOpen(true)}>
             <Menu className="size-5" strokeWidth={1.5} />
           </IconButton>

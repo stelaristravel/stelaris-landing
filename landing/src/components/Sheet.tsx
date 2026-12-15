@@ -81,19 +81,21 @@ export function Sheet({
   )
 
   const panelPosition = {
-    bottom: 'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-xl md:inset-x-auto md:bottom-auto md:top-1/2 md:left-1/2 md:w-[min(30rem,calc(100vw-2rem))] md:rounded-xl',
+    bottom:
+      'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-xl md:inset-x-auto md:bottom-auto md:top-1/2 md:left-1/2 md:w-[min(30rem,calc(100vw-2rem))] md:rounded-xl',
     full: 'inset-0 h-dvh w-full',
     center: 'top-1/2 left-1/2 w-[min(28rem,calc(100vw-2rem))] rounded-xl',
   }[side]
 
   // Enter/exit transforms per side. On md+, the bottom sheet becomes a centered dialog.
   const hiddenTransform = {
-    bottom: 'translate-y-full md:-translate-x-1/2 md:-translate-y-[calc(50%-12px)] md:opacity-0',
+    // v1.1 pop-up: on desktop the dialog fades in and scales .96 → 1 from the center.
+    bottom: 'translate-y-full md:-translate-x-1/2 md:-translate-y-[calc(50%-12px)] md:scale-[0.96] md:opacity-0',
     full: 'translate-y-3 opacity-0',
     center: '-translate-x-1/2 -translate-y-[calc(50%-12px)] opacity-0 scale-[0.98]',
   }[side]
   const shownTransform = {
-    bottom: 'translate-y-0 opacity-100 md:-translate-x-1/2 md:-translate-y-1/2',
+    bottom: 'translate-y-0 opacity-100 md:-translate-x-1/2 md:-translate-y-1/2 md:scale-100',
     full: 'translate-y-0 opacity-100',
     center: '-translate-x-1/2 -translate-y-1/2 opacity-100 scale-100',
   }[side]
@@ -120,8 +122,8 @@ export function Sheet({
       />
       <div
         className={cn(
-          'absolute flex flex-col overflow-hidden bg-surface shadow-overlay',
-          'transition-[transform,opacity] ease-soft will-change-transform',
+          'absolute flex flex-col overflow-hidden bg-surface shadow-(--shadow-overlay)',
+          'transition-[translate,scale,opacity] ease-soft',
           visible ? 'duration-(--dur-slow)' : 'duration-(--dur-base)',
           panelPosition,
           visible ? shownTransform : hidden,

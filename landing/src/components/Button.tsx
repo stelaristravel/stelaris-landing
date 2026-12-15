@@ -21,9 +21,10 @@ const base =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-500'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-olive-600 text-white hover:bg-olive-700 active:bg-olive-700 disabled:bg-olive-200 disabled:text-olive-700',
+  primary:
+    'bg-olive-600 text-white shadow-(--shadow-button) hover:bg-olive-700 hover:shadow-(--shadow-button-hover) active:bg-olive-700 disabled:bg-olive-200 disabled:text-olive-700 disabled:shadow-none',
   secondary:
-    'border border-line-strong bg-surface text-ink hover:bg-sunken active:bg-sunken disabled:bg-sunken disabled:text-ink-3',
+    'border border-line-strong bg-surface text-ink shadow-(--shadow-button-quiet) hover:bg-sunken active:bg-sunken disabled:bg-sunken disabled:text-ink-3 disabled:shadow-none',
   ghost: 'text-olive-600 hover:bg-olive-50 active:bg-olive-100 disabled:text-ink-3',
   destructive:
     'border border-danger/40 bg-surface text-danger hover:bg-danger-bg active:bg-danger-bg disabled:text-ink-3 disabled:border-line',

@@ -24,6 +24,13 @@ export const SOCIAL_LINKS: ReadonlyArray<{ label: 'Instagram' | 'Facebook' | 'Li
 /** Optional line in About (LANDING_SPEC §3.8); Paz to decide. */
 export const SHOW_BUILT_WITH = true
 
+/**
+ * Brand preview switch in the nav (settings button, top right): flips the whole page between the
+ * two proposals, Rovai and Stelaris, for review (BRAND.md §15). Review tool only: set to false
+ * before launch.
+ */
+export const SHOW_BRAND_SWITCH = true
+
 // ---------------------------------------------------------------------------
 // Shared
 // ---------------------------------------------------------------------------
@@ -41,6 +48,23 @@ export const a11y = {
 export const cta = {
   primary: 'Join the waitlist',
   primaryShort: 'Join',
+} as const
+
+export const brandSwitch = {
+  open: 'Display settings',
+  title: 'Brand proposal',
+  lead: 'Preview the page in either proposal. This only changes what you see in this browser.',
+  options: { rovai: 'Rovai', stelaris: 'Stelaris' },
+  rovaiNote: 'Olive and paper',
+  stelarisNote: 'Navy and mist',
+} as const
+
+/** Floating Join button and its pop-up form (v1.1, BRAND §11). Drafted copy. */
+export const floatingCta = {
+  tag: 'Early access',
+  label: 'Join the waitlist',
+  popupTitle: 'Join the waitlist',
+  popupLead: 'We’re opening early access in stages. Leave your email and we’ll write when it’s your turn.',
 } as const
 
 export const nav = {
@@ -61,14 +85,17 @@ export const nav = {
 // ---------------------------------------------------------------------------
 
 export const waitlist = {
-  emailLabel: 'Email address',
-  emailPlaceholder: 'you@example.com',
+  emailLabel: 'Email or phone number',
+  emailPlaceholder: 'Email or phone number',
   submit: 'Join the waitlist',
   submitting: 'Joining…',
-  note: 'No spam. We’ll write when early access opens.',
-  invalid: 'Enter a valid email.',
+  note: 'No spam. We’ll reach out when early access opens.',
+  invalid: 'Enter a valid email or phone number.',
   successTitle: 'You’re on the list.',
-  successBody: (email: string) => `We’ll email you at ${email} when early access opens.`,
+  successBody: (contact: string, isPhone = false) =>
+    isPhone
+      ? `We’ll text you at ${contact} when early access opens.`
+      : `We’ll email you at ${contact} when early access opens.`,
   duplicate: 'You’re already on the list — we’ll be in touch.',
   error: 'Something went wrong. Try again in a moment.',
   retry: 'Retry',
@@ -78,11 +105,11 @@ export const waitlist = {
     travelStyleLabel: 'How do you usually travel?',
     travelStylePlaceholder: 'Choose one',
     travelStyles: ['Solo', 'As a couple', 'With family', 'With friends', 'For work'],
-    consentLabel: 'Email me about early access.',
-    consentRequired: 'Check this box so we can email you.',
-    // Drafted (Phase 6 polish): echoes the email so a typo can be caught before it is sent.
+    consentLabel: 'Notify me about early access.',
+    consentRequired: 'Check this box so we can reach out.',
+    // Drafted (Phase 6 polish): echoes the contact so a typo can be caught before it is sent.
     joiningAs: 'Joining as',
-    changeEmail: 'Change email',
+    changeEmail: 'Change contact',
     save: 'Save',
     skip: 'Skip',
   },
@@ -97,6 +124,11 @@ export const hero = {
   title: 'Every trip, kept in one calm place.',
   sub: 'Plan with AI, keep every document and booking organized, and follow your trip day by day. Or let the Rovai team plan and book it for you.',
   proof: 'Built by travel professionals.',
+  /** Hero orbit (v1.1): the phone with the ring of trip cards around it. */
+  orbitLabel:
+    'The Rovai itinerary on a phone, circled by trip cards: a flight, a passport, a boarding pass, a boat tour, bookings and postcards',
+  /** Circular stamp that turns slowly beside the headline. */
+  badge: 'Plan · Keep · Follow · Every trip ·',
   // Collage fragments (static demo data, based on Paz's mockups)
   postcard: {
     stamp: 'Santorini · May 20',
@@ -138,9 +170,15 @@ export const features = {
   id: 'features',
   title: 'Everything for the trip, in one place',
   tiles: {
-    itinerary: { title: 'An itinerary that makes sense', body: 'AI orders your days by distance and opening hours. List or map.' },
+    itinerary: {
+      title: 'An itinerary that makes sense',
+      body: 'AI orders your days by distance and opening hours. List or map.',
+    },
     swipe: { title: 'Swipe to plan', body: 'Keep what you love. Skip the rest.' },
-    wallet: { title: 'Travel Wallet', body: 'Upload or scan a passport, visa or boarding pass. Rovai recognizes it and files it for you.' },
+    wallet: {
+      title: 'Travel Wallet',
+      body: 'Upload or scan a passport, visa or boarding pass. Rovai recognizes it and files it for you.',
+    },
     timeline: { title: 'Your trip, hour by hour', body: 'A clear timeline for every day of the trip.' },
     alerts: { title: 'Alerts that matter', body: 'Check-in reminders, weather and official travel advisories.' },
     team: { title: 'A real travel team', body: 'Members get trips planned, quoted and booked by Rovai advisors.' },
@@ -164,12 +202,93 @@ export const twoWays = {
   withRovai: {
     plan: 'Member',
     title: 'Let Rovai handle it',
-    items: [
-      'Everything in Free',
-      'Our team plans, quotes and books',
-      'You approve or request changes in the app',
-    ],
+    items: ['Everything in Free', 'Our team plans, quotes and books', 'You approve or request changes in the app'],
   },
+} as const
+
+/**
+ * Reviews (v1.1). SAMPLE CONTENT ONLY. Rovai has no travelers yet, so these reviews were written to
+ * show the layout; they are not from real people. While `sample` is true each card carries a
+ * visible "Sample" tag and the section says so. Before launch, replace them with real reviews
+ * (with each person's written permission) and set `sample: false` on those, or set SHOW_REVIEWS to
+ * false. Never remove the tag from a review nobody actually wrote: invented testimonials mislead
+ * visitors and break advertising rules (LANDING_SPEC: no invented testimonials).
+ */
+export const SHOW_REVIEWS = true
+
+export const reviews = {
+  title: 'Notes from the road',
+  lead: 'What a trip feels like when every booking, document and plan lives in one place.',
+  sampleNote: 'Sample reviews, written to show this section. Reviews from early travelers will replace them.',
+  sampleTag: 'Sample',
+  regionLabel: 'Traveler reviews, scrolling',
+  pause: 'Pause reviews',
+  play: 'Play reviews',
+  items: [
+    {
+      name: 'Laura M.',
+      trip: 'Lisbon & Porto',
+      plan: 'Free',
+      quote:
+        'I used to keep a folder of screenshots for every trip. This time the flights, the hotel and the train to Porto were in one place, in order.',
+      sample: true,
+    },
+    {
+      name: 'Daniel & Ana',
+      trip: 'Santorini',
+      plan: 'Member',
+      quote:
+        'We asked for a quieter hotel in Oia and the new quote came back the same afternoon. We approved it from the airport.',
+      sample: true,
+    },
+    {
+      name: 'Sofía R.',
+      trip: 'Kyoto',
+      plan: 'Free',
+      quote: 'The map view sorted my temple list by distance. I didn’t cross the city twice in one day, not once.',
+      sample: true,
+    },
+    {
+      name: 'James T.',
+      trip: 'Cartagena',
+      plan: 'Member',
+      quote:
+        'Our flight moved two hours and the transfer had already been changed when we landed. I only knew because of the alert.',
+      sample: true,
+    },
+    {
+      name: 'Valentina P.',
+      trip: 'Amalfi Coast',
+      plan: 'Free',
+      quote:
+        'Swiping through activities with my sister was the best part of planning. We kept nine and skipped the rest.',
+      sample: true,
+    },
+    {
+      name: 'Martín G.',
+      trip: 'Patagonia',
+      plan: 'Member',
+      quote:
+        'A weather alert came the night before the glacier hike. The team moved it a day and nothing else in the trip broke.',
+      sample: true,
+    },
+    {
+      name: 'Priya K.',
+      trip: 'Marrakech',
+      plan: 'Free',
+      quote:
+        'Passport, visa and the riad booking were right there at check-in. No digging through three email inboxes.',
+      sample: true,
+    },
+    {
+      name: 'Camille D.',
+      trip: 'Mexico City',
+      plan: 'Member',
+      quote:
+        'I gave them my dates and a budget. The plan felt like it was made by someone who knows the city, because it was.',
+      sample: true,
+    },
+  ],
 } as const
 
 export const plans = {
@@ -185,7 +304,13 @@ export const plans = {
       name: 'Free',
       price: 'US$0',
       highlighted: false,
-      items: ['Trip wizard & swipe', 'AI itinerary + map', 'Travel Wallet', 'Timeline & alerts', 'Book on partner sites'],
+      items: [
+        'Trip wizard & swipe',
+        'AI itinerary + map',
+        'Travel Wallet',
+        'Timeline & alerts',
+        'Book on partner sites',
+      ],
     },
     {
       key: 'member',
@@ -199,7 +324,12 @@ export const plans = {
       name: 'Premium',
       price: 'US$199.99',
       highlighted: false,
-      items: ['Everything in Member', 'Dedicated travel agent', 'Available every weekday (Mon–Fri)', 'Priority handling'],
+      items: [
+        'Everything in Member',
+        'Dedicated travel agent',
+        'Available every weekday (Mon–Fri)',
+        'Priority handling',
+      ],
     },
   ],
 } as const
@@ -272,45 +402,266 @@ export const footer = {
   ],
   // PLACEHOLDER: legal name pending (BRAND §13.7).
   copyright: '© 2026 Rovai. All rights reserved.',
+  creditLead: 'Developed in collaboration with',
+  creditName: 'ADDSTRATEGIC',
+  creditHref: 'https://www.addstrategic.com/',
   contactLabel: 'Contact',
   navLabel: 'Footer',
   socialLabel: (name: string) => `Rovai on ${name}`,
 } as const
 
+export type LegalSection = { title: string; paras: readonly string[]; items?: readonly string[] }
+
+/**
+ * Legal pages (/terms, /privacy, /cookies). Layout modeled on Stripe's legal center (sidebar of
+ * documents, last-updated line, summary box, numbered sections); the wording is Rovai's own.
+ * PLACEHOLDER: plain-language working drafts based only on what the landing does today and what the
+ * spec says the app will do. Legal counsel writes the final text (BRAND §13); nothing here is in effect.
+ */
 export const legal = {
-  // PLACEHOLDER: all three pages are drafts until legal counsel writes them (BRAND §13).
   draftNotice: 'Draft — pending legal review',
   back: 'Back to Rovai',
-  intro:
-    'This page is a placeholder. The final text will be written and reviewed by legal counsel before Rovai opens early access.',
-  coversTitle: 'What this page will cover',
-  contactLead: 'Questions in the meantime? Write to us at',
+  navLabel: 'Legal',
+  onThisPage: 'On this page',
+  lastUpdatedLabel: 'Last updated:',
+  lastUpdated: 'Draft, not yet in effect',
+  summaryTitle: 'In short',
+  draftNote:
+    'This is a working draft in plain language. It is not in effect yet and will be reviewed by legal counsel before Rovai opens early access.',
+  contactTitle: 'Contact',
+  contactLead: 'Questions about this page? Write to us at',
   pages: {
     terms: {
       title: 'Terms of use',
-      covers: [
-        'Who runs Rovai',
-        'Using Rovai and your account',
-        'Memberships and payments',
-        'Bookings made on partner sites',
-        'Limits of liability',
-        'Changes to these terms',
+      summary: [
+        'These terms will apply when you use Rovai: this website, the waitlist and the app once it opens.',
+        'Joining the waitlist is free and does not commit you to anything.',
+        'Bookings on partner sites follow the partner’s terms; bookings our team makes for members happen only after you approve the quote.',
+      ],
+      sections: [
+        {
+          title: 'About these terms',
+          paras: [
+            'These terms explain the rules for using Rovai and what you can expect from us. By using the website, joining the waitlist or using the app, you agree to them.',
+          ],
+        },
+        {
+          title: 'Who can use Rovai',
+          paras: [
+            'At launch, Rovai is for adults (18 or older) based in the United States. Please give us accurate information and keep it up to date.',
+          ],
+        },
+        {
+          title: 'Early access and the waitlist',
+          paras: ['We are opening Rovai in stages. Joining the waitlist means we will email you about early access.'],
+          items: [
+            'It does not guarantee access, a place in line or a date.',
+            'We may change, pause or end early access.',
+            'You can leave the waitlist at any time from any of our emails.',
+          ],
+        },
+        {
+          title: 'Your account',
+          paras: [
+            'When accounts open, keep your sign-in details private and tell us right away if you think someone else has used your account. You are responsible for what happens in your account.',
+          ],
+        },
+        {
+          title: 'Plans and payments',
+          paras: [
+            'Nothing can be bought on this website. When memberships open, the price, billing period, renewal and how to cancel will be shown before you pay.',
+          ],
+          items: [
+            'Free: plan and organize your trips yourself.',
+            'Member and Premium: monthly memberships with help from the Rovai team.',
+            'Refund and cancellation rules will be set out here before memberships open.',
+          ],
+        },
+        {
+          title: 'Trip planning and bookings',
+          paras: [
+            'Itineraries suggested by Rovai, including AI suggestions, are a starting point. Check opening hours, distances, entry rules and prices before you rely on them.',
+            'On the free plan you book on partner sites, under the partner’s own terms. For members, the Rovai team prepares a quote and books only after you approve it; the terms of the airline, hotel or other supplier still apply to that booking.',
+          ],
+        },
+        {
+          title: 'Travel documents and advisories',
+          paras: [
+            'You are responsible for having valid passports, visas and other documents for your trip. Travel advisories in Rovai come from official sources and are for information only; they may not reflect the latest changes.',
+          ],
+        },
+        {
+          title: 'Using Rovai fairly',
+          paras: ['Please do not:'],
+          items: [
+            'use Rovai for anything unlawful or harmful;',
+            'upload documents that are not yours without the owner’s permission;',
+            'try to break, overload or copy the service, or collect data from it automatically.',
+          ],
+        },
+        {
+          title: 'Your content',
+          paras: [
+            'What you add to Rovai (trip details, notes, documents) stays yours. You allow us to store and use it only to run the service for you, as described in our privacy policy.',
+          ],
+        },
+        {
+          title: 'Our service',
+          paras: [
+            'The Rovai name, logo, design and software belong to us. If you send us ideas or feedback, we may use them to improve Rovai without owing you anything.',
+          ],
+        },
+        {
+          title: 'Limits of our responsibility',
+          paras: [
+            'We work to keep Rovai accurate and available, but we cannot promise it will always be free of errors or interruptions, and we are not responsible for what travel suppliers do. The exact limits of our liability will be set out here by legal counsel.',
+          ],
+        },
+        {
+          title: 'Ending your use',
+          paras: [
+            'You can stop using Rovai and ask us to delete your account at any time. We may suspend or close an account that breaks these terms.',
+          ],
+        },
+        {
+          title: 'Changes to these terms',
+          paras: [
+            'If we change these terms, we will post the new version here with its date and, for important changes, tell you by email before they take effect.',
+          ],
+        },
+        {
+          title: 'Governing law',
+          paras: [
+            'The law that governs these terms and where disputes are handled will be confirmed by legal counsel and stated here.',
+          ],
+        },
       ],
     },
     privacy: {
       title: 'Privacy policy',
-      covers: [
-        'What we collect, including waitlist sign-ups',
-        'How we use it',
-        'How travel documents are stored and who can see them',
-        'Who we share data with',
-        'How long we keep it',
-        'Your choices and rights',
+      summary: [
+        'Today we only collect what you type into the waitlist form and basic information about how the site is used.',
+        'We use it to email you about early access and to improve Rovai. We do not sell your personal information.',
+        'You can unsubscribe, or ask us to see, correct or delete your information, at any time.',
+      ],
+      sections: [
+        {
+          title: 'What this policy covers',
+          paras: [
+            'This policy explains what personal information Rovai collects, why, and the choices you have. It covers this website, the waitlist and, once it opens, the Rovai app.',
+          ],
+        },
+        {
+          title: 'What we collect today',
+          paras: ['When you join the waitlist we collect:'],
+          items: [
+            'your email address (required);',
+            'your first name and how you usually travel, if you choose to tell us;',
+            'your consent to receive emails, which button you used to join, and the date.',
+          ],
+        },
+        {
+          title: 'How the site is used',
+          paras: [
+            'We may count page visits and button clicks, together with general information such as your browser, device type and approximate region, to understand what works on the site. See the cookie policy for details.',
+          ],
+        },
+        {
+          title: 'What the app will collect',
+          paras: ['When the app opens, it will also hold what you add to it:'],
+          items: [
+            'account details such as your name and email;',
+            'trip details such as destinations, dates, bookings and itineraries;',
+            'travel documents you choose to upload, such as a passport, visa or boarding pass.',
+          ],
+        },
+        {
+          title: 'How we use your information',
+          paras: ['We use it to:'],
+          items: [
+            'email you about early access and, if you join, about your account;',
+            'run Rovai and the services you ask for, including bookings our team makes for members;',
+            'improve the site and the app;',
+            'keep Rovai secure and meet legal obligations.',
+          ],
+        },
+        {
+          title: 'Travel documents',
+          paras: [
+            'Documents you upload are for your trips. They are visible to you and, for members, to the Rovai advisors handling your trip. How they are protected and how long they are kept will be described here before the app opens.',
+          ],
+        },
+        {
+          title: 'Who we share it with',
+          paras: ['We do not sell your personal information. We share it only:'],
+          items: [
+            'with service providers that help us run Rovai (for example hosting, email and analytics), under contract;',
+            'with airlines, hotels and other suppliers when you ask us to book for you;',
+            'when the law requires it.',
+          ],
+        },
+        {
+          title: 'How long we keep it',
+          paras: [
+            'We keep waitlist information until early access opens or until you unsubscribe, whichever comes first, and account information for as long as your account is open. After that we delete it, unless the law requires us to keep it longer.',
+          ],
+        },
+        {
+          title: 'Your choices and rights',
+          paras: [
+            'Every email includes a link to unsubscribe. You can also write to us to see, correct or delete your information. Depending on the state you live in, you may have additional rights, which we will honor.',
+          ],
+        },
+        {
+          title: 'Children',
+          paras: ['Rovai is not meant for children, and we do not knowingly collect information from anyone under 18.'],
+        },
+        {
+          title: 'Changes to this policy',
+          paras: [
+            'If we change this policy, we will post the new version here with its date and tell you about important changes by email.',
+          ],
+        },
       ],
     },
     cookies: {
       title: 'Cookie policy',
-      covers: ['What cookies are', 'The cookies and analytics we use', 'How to manage or turn them off'],
+      summary: [
+        'This site uses your browser’s storage to remember a few things on your device, such as whether you have joined the waitlist.',
+        'We plan to use analytics to count visits and clicks. We do not use advertising cookies.',
+      ],
+      sections: [
+        {
+          title: 'Cookies and similar tools',
+          paras: [
+            'Cookies and browser storage are small pieces of information a website keeps on your device so it can remember things between visits.',
+          ],
+        },
+        {
+          title: 'What this site uses today',
+          paras: ['The site keeps a small amount of information in your browser’s storage:'],
+          items: [
+            'whether you have joined the waitlist, so we don’t ask you twice;',
+            'display preferences you choose on the site.',
+          ],
+        },
+        {
+          title: 'Analytics',
+          paras: [
+            'We plan to use Google Analytics to count page visits and clicks on our buttons. Before it is turned on, this section will list the cookies it sets and how to opt out.',
+          ],
+        },
+        {
+          title: 'Managing them',
+          paras: [
+            'You can clear cookies and site data, or block them, in your browser settings. If you do, the site will forget your choices on this device.',
+          ],
+        },
+        {
+          title: 'Changes to this policy',
+          paras: ['If we change this policy, we will post the new version here with its date.'],
+        },
+      ],
     },
   },
 } as const
@@ -401,5 +752,184 @@ export const demo = {
     status: 'Quote ready',
     approve: 'Approve',
     changes: 'Request changes',
+  },
+} as const
+
+/**
+ * Interactive demos (v1.1, December 14, 2026): every section has something to try.
+ * All data is a demo trip (Santorini, May 20 – 27); nothing here is a product promise beyond
+ * LANDING_SPEC §3. Drafted copy.
+ */
+export const play = {
+  demoLabel: (what: string) => `Interactive demo: ${what}`,
+  itinerary: {
+    // Map pins per day (viewBox 240 × 330). The hotel is the start of every route.
+    hotel: { x: 120, y: 150 },
+    pins: [
+      [
+        { x: 168, y: 262 },
+        { x: 104, y: 56 },
+      ],
+      [
+        { x: 66, y: 206 },
+        { x: 80, y: 74 },
+      ],
+      [{ x: 146, y: 236 }],
+    ],
+    // Time from one stop to the next, shown in the list view of the selected day.
+    legs: [['25 min drive', '35 min drive'], ['15 min drive', '10 min walk'], ['20 min drive']],
+    hotelLabel: 'Hotel',
+    stamp: (day: string, stops: number) => `${day} · ${stops} ${stops === 1 ? 'stop' : 'stops'}`,
+    mapLabel: (day: string, stops: number) =>
+      `Map of ${day.toLowerCase()} with ${stops} ${stops === 1 ? 'stop' : 'stops'} joined by a route from the hotel`,
+    pickDay: 'Choose a day',
+    viewLabel: 'Itinerary view',
+    orderNote: 'Ordered by distance from your hotel',
+  },
+  wallet: {
+    scanning: 'Scanning…',
+    scanAgain: 'Start over',
+    scanned: { kind: 'boarding', title: 'Ferry ticket', code: 'BS 2207', meta: 'May 27 · Thira → Piraeus' },
+    scannedStamp: 'Ferry ticket recognized',
+    filed: 'Filed to your Santorini trip',
+    show: 'Show details',
+  },
+  swipe: {
+    cards: [
+      {
+        title: 'Sailing boat tour',
+        meta: 'Santorini caldera · 5 hours',
+        tag: 'Outdoors',
+        photo: 'sailboat',
+        icon: 'sail',
+      },
+      { title: 'Sunset in Oia', meta: 'Castle viewpoint · 1 hour', tag: 'Views', photo: 'santorini', icon: 'sunset' },
+      { title: 'Wine tasting', meta: 'Pyrgos · 2 hours', tag: 'Food & drink', photo: null, icon: 'wine' },
+      { title: 'Red Beach and Akrotiri', meta: 'Guided visit · 3 hours', tag: 'History', photo: null, icon: 'pin' },
+      { title: 'Lunch in Ammoudi Bay', meta: 'Seafood by the water', tag: 'Food & drink', photo: null, icon: 'food' },
+    ],
+    count: (n: number, total: number) => `${n} of ${total}`,
+    hint: 'Drag the card, or use the buttons',
+    keepStamp: 'Keep',
+    skipStamp: 'Skip',
+    doneTitle: (kept: number) => (kept === 1 ? 'You kept 1 activity' : `You kept ${kept} activities`),
+    doneBody: 'Rovai fits them into your days.',
+    restart: 'Start over',
+    kept: (title: string) => `Kept: ${title}`,
+    skipped: (title: string) => `Skipped: ${title}`,
+  },
+  timeline: {
+    byDay: [
+      [
+        { time: '10:45 AM', title: 'Arrive in Santorini', meta: 'AA123 · JTR' },
+        { time: '12:00 PM', title: 'Private transfer', meta: 'To your hotel' },
+        { time: '3:00 PM', title: 'Hotel check-in', meta: 'Oia' },
+        { time: '8:00 PM', title: 'Dinner reservation', meta: 'Table for 2' },
+      ],
+      [
+        { time: '10:00 AM', title: 'Sailing boat tour', meta: 'Caldera · 5 h' },
+        { time: '3:00 PM', title: 'Lunch in Ammoudi Bay', meta: 'Table for 2' },
+        { time: '6:00 PM', title: 'Back at the hotel', meta: 'Free time' },
+        { time: '7:30 PM', title: 'Sunset in Oia', meta: 'Castle viewpoint' },
+      ],
+      [
+        { time: '10:00 AM', title: 'Akrotiri ruins', meta: 'Guided visit' },
+        { time: '1:00 PM', title: 'Red Beach', meta: 'Swim stop' },
+        { time: '5:00 PM', title: 'Wine tasting', meta: 'Pyrgos' },
+        { time: '8:30 PM', title: 'Dinner in Fira', meta: 'Table for 2' },
+      ],
+      [
+        { time: '9:00 AM', title: 'Hike Fira to Oia', meta: '10 km · 3 h' },
+        { time: '1:30 PM', title: 'Lunch in Oia', meta: 'Terrace' },
+        { time: '4:00 PM', title: 'Spa afternoon', meta: 'At the hotel' },
+        { time: '8:00 PM', title: 'Dinner', meta: 'Imerovigli' },
+      ],
+      [
+        { time: '10:00 AM', title: 'Pottery class', meta: 'Megalochori' },
+        { time: '1:00 PM', title: 'Beach day', meta: 'Perissa' },
+        { time: '6:00 PM', title: 'Free evening', meta: 'Your pick' },
+        { time: '9:00 PM', title: 'Night walk', meta: 'Fira' },
+      ],
+    ],
+    markDone: (title: string) => `Mark “${title}” as done`,
+    progress: (done: number, total: number) => `${done} of ${total} done`,
+  },
+  alerts: {
+    rows: [
+      { key: 'checkin', title: 'Check-in reminders', meta: 'AA123 · JFK → JTR' },
+      { key: 'weather', title: 'Weather', meta: 'Wind and heat for your plans' },
+      { key: 'advisory', title: 'Travel advisories', meta: 'Greece · Level 1' },
+    ],
+    test: 'Send a test alert',
+    allOff: 'All alerts are off. Turn one on to try it.',
+    samples: {
+      checkin: { title: 'Check-in is open', body: 'AA123 · JFK → JTR. Seat 14A is saved.' },
+      weather: { title: 'Wind in the caldera tomorrow', body: 'Your sailing tour may move to the afternoon.' },
+      advisory: { title: 'Greece · Level 1', body: 'Exercise normal precautions. No changes today.' },
+    },
+    now: 'now',
+    dismiss: 'Dismiss',
+  },
+  quote: {
+    approvedStamp: 'Approved',
+    approvedBody: 'María books it and the confirmations land in your Wallet.',
+    undo: 'Undo',
+    changesTitle: 'What should change?',
+    changes: ['A cheaper hotel', 'One more night', 'Different dates', 'Skip the sailing tour'],
+    send: 'Send to María',
+    cancel: 'Cancel',
+    sentStamp: 'Changes sent',
+    sentBody: (n: number) => `${n === 1 ? 'One change' : `${n} changes`} sent. The updated quote appears here.`,
+    back: 'Back to the quote',
+  },
+  how: {
+    autoplay: 'Playing the steps',
+    pause: 'Pause',
+    play: 'Play',
+    next: 'Next step',
+    restart: 'Back to step 1',
+    stepOf: (n: number, total: number) => `Step ${n} of ${total}`,
+    wizard: {
+      destinationLabel: 'Where to',
+      destination: 'Santorini, Greece',
+      datesLabel: 'When',
+      dates: 'May 20 – 27',
+      whoLabel: 'Who’s coming',
+      travelers: (n: number) => (n === 1 ? '1 traveler' : `${n} travelers`),
+      less: 'One traveler less',
+      more: 'One traveler more',
+    },
+  },
+  problem: {
+    fixes: [
+      'Bookings filed in your Wallet.',
+      'Plans in one day-by-day itinerary.',
+      'Documents a tap away at the gate.',
+    ],
+    tidy: 'Put it all in Rovai',
+    mess: 'Show the mess again',
+  },
+  twoWays: {
+    question: 'Which sounds like you?',
+    self: 'I like planning it myself',
+    withRovai: 'I’d rather hand it off',
+    fit: 'Your fit',
+    seePlan: (plan: string) => `See the ${plan} plan`,
+  },
+  about: {
+    flip: 'Turn the postcard over',
+    flipBack: 'Turn it back',
+    to: 'To: every traveler',
+    message: 'Great trips shouldn’t be scattered across too many places. We built Rovai to keep yours in one.',
+    from: 'The Rovai team',
+    postmark: 'Rovai · 2027',
+  },
+  trust: {
+    doc: 'Passport',
+    masked: '•••• •••• 4821',
+    revealed: 'X12 904 821',
+    hold: 'Hold to reveal',
+    holding: 'Keep holding…',
+    shown: 'Only you can see this. Hiding again…',
   },
 } as const

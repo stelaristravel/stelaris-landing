@@ -1,6 +1,7 @@
 import { Mail } from 'lucide-react'
 import { Container } from '../components/Section'
 import { RovaiWordmarkInline } from '../components/RovaiMark'
+import { TextReveal } from '../components/TextReveal'
 import { CONTACT_EMAIL, SOCIAL_LINKS, brand, footer, nav } from '../content/copy'
 import { SECTION_IDS, mailto } from '../lib/links'
 
@@ -24,9 +25,15 @@ export function Footer() {
           >
             <RovaiWordmarkInline />
           </a>
-          <p className="mt-4 font-display text-xl font-[450] tracking-(--tracking-heading) text-ink-2 italic">
+          <TextReveal
+            as="p"
+            mode="scroll"
+            variant="block"
+            delay={80}
+            className="mt-4 font-display text-xl font-[450] tracking-(--tracking-heading) text-ink-2 italic"
+          >
             {brand.tagline}
-          </p>
+          </TextReveal>
         </div>
 
         <nav aria-label={footer.navLabel} className="md:col-span-7 lg:col-span-4">
@@ -61,7 +68,20 @@ export function Footer() {
         </div>
       </Container>
       <Container>
-        <p className="border-t border-line py-6 text-sm text-ink-3">{footer.copyright}</p>
+        <div className="flex flex-col gap-2 border-t border-line py-6 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>{footer.copyright}</p>
+          <p>
+            {footer.creditLead}{' '}
+            <a
+              href={footer.creditHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors duration-(--dur-fast) hover:text-ink hover:decoration-ink"
+            >
+              {footer.creditName}
+            </a>
+          </p>
+        </div>
       </Container>
     </footer>
   )
