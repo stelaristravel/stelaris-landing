@@ -298,6 +298,7 @@ export const plans = {
   stampSoon: 'Coming soon',
   note: 'Memberships open after early access. Join the waitlist to be first.',
   perMonth: 'per month',
+  subscribeCta: { free: 'Start free', member: 'Choose Member', premium: 'Choose Premium' },
   cards: [
     {
       key: 'free',

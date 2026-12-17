@@ -11,12 +11,13 @@ import { track } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { focusWaitlistForm } from '../lib/waitlistForm'
 import { PLAN_FOCUS_EVENT, SECTION_IDS } from '../lib/links'
+import { PAYMENTS_ENABLED, subscribeUrl } from '../lib/payments'
 import { revealIndex, useReveal } from '../lib/useReveal'
 
 /**
  * Plans (LANDING_SPEC §3.7). SHOW_PLANNED_PRICES (content/copy.ts) switches between planned prices
  * with a "Planned pricing" stamp, and features only with "Coming soon". Member is highlighted (olive-700).
- * Every button is "Join the waitlist": nothing can be purchased here.
+ * With VITE_PAYMENTS_ENABLED=true the buttons link to the app's /subscribe page; otherwise they join the waitlist.
  */
 export function Plans() {
   const reveal = useReveal<HTMLDivElement>()
@@ -27,9 +28,11 @@ export function Plans() {
         <SectionHeader id="plans-title" title={plans.title} />
         <div className="flex max-w-[40ch] flex-col items-start gap-3 md:items-end md:text-right">
           <Stamp tone="sand">{SHOW_PLANNED_PRICES ? plans.stampPlanned : plans.stampSoon}</Stamp>
-          <TextReveal as="p" mode="scroll" variant="block" delay={140} className="text-base text-balance text-ink-2">
-            {plans.note}
-          </TextReveal>
+          {!PAYMENTS_ENABLED && (
+            <TextReveal as="p" mode="scroll" variant="block" delay={140} className="text-base text-balance text-ink-2">
+              {plans.note}
+            </TextReveal>
+          )}
         </div>
       </div>
 
@@ -98,17 +101,29 @@ export function Plans() {
                 ))}
               </ul>
 
-              <Button
-                variant={hi ? 'inverse' : plan.key === 'free' ? 'secondary' : 'primary'}
-                fullWidth
-                className="mt-8"
-                onClick={() => {
-                  track('cta_click', { location: `plans_${plan.key}` })
-                  focusWaitlistForm('final', 'plans')
-                }}
-              >
-                {cta.primary}
-              </Button>
+              {PAYMENTS_ENABLED ? (
+                <Button
+                  href={subscribeUrl(plan.key)}
+                  variant={hi ? 'inverse' : plan.key === 'free' ? 'secondary' : 'primary'}
+                  fullWidth
+                  className="mt-8"
+                  onClick={() => track('cta_click', { location: `plans_${plan.key}`, plan: plan.key })}
+                >
+                  {plans.subscribeCta[plan.key]}
+                </Button>
+              ) : (
+                <Button
+                  variant={hi ? 'inverse' : plan.key === 'free' ? 'secondary' : 'primary'}
+                  fullWidth
+                  className="mt-8"
+                  onClick={() => {
+                    track('cta_click', { location: `plans_${plan.key}` })
+                    focusWaitlistForm('final', 'plans')
+                  }}
+                >
+                  {cta.primary}
+                </Button>
+              )}
             </BentoTile>
           )
         })}

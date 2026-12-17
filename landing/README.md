@@ -66,29 +66,22 @@ Every visible string is in `src/content/copy.ts`, grouped by section in page ord
 
 ## The waitlist
 
-Flow (LANDING_SPEC §4): email + the required consent box → an optional "Tell us a bit more" step (first name, travel style) with **Save** or **Skip** (closing it counts as Skip) → one call to the adapter → success, already joined, or error with Retry.
+Flow (LANDING_SPEC §4): email + the required consent box → an optional "Tell us a bit more" step (first name, travel style) with **Save** or **Skip** (closing it counts as Skip) → one call to the adapter → success, or error with Retry.
 
 The hero and the final band each have a form. The nav button scrolls to the hero form and the plan buttons to the final form (the nearest one below them); each records its own source (`nav`, `plans`). In the optional step the visitor sees the email they are joining with and can go back to fix it (Change email) without sending anything.
 
-### Connecting a real backend
+### Backend (Supabase)
 
-Components only ever call `submitWaitlist` in `src/lib/waitlist.ts`:
+Components only call `submitWaitlist` in `src/lib/waitlist.ts`. It normalizes the contact (emails to lowercase, phones to E.164 with `libphonenumber-js`, default country US) and calls two Postgres functions defined in `supabase/migrations/`:
 
-```ts
-export async function submitWaitlist(entry: WaitlistEntry): Promise<WaitlistResult>
-```
+- `join_waitlist(contact, source, consented, token)` saves the contact with the hash of a random token made in the browser. New and duplicate contacts get the same response, so the page shows success for both and the "already joined" state is no longer reached.
+- `complete_waitlist(token, first_name, travel_style)` saves the optional step on the row with that token. It works once, within an hour.
 
-Today it is a mock: it waits 600–900 ms, stores entries in `localStorage` (`rovai.waitlist`) and answers `duplicate` for an email it already has. To go live, keep the signature and replace the body, for example with Supabase:
+The `anon` role has no access to the table itself. Copy `.env.example` to `.env.local` and fill in the values. To see the Error state, block the request in DevTools (Network → offline) and submit.
 
-1. Create a `waitlist` table with a unique, lower-cased `email`, plus `first_name`, `travel_style`, `consent`, `source`, `created_at`.
-2. In `submitWaitlist`, insert the entry (lower-case the email first).
-3. Map the answer: unique-violation → `{ ok: false, reason: 'duplicate' }`; validation error → `'invalid'`; anything else (network, 5xx) → `'network'`; success → `{ ok: true }`.
-4. Send the notification email to Paz from the backend (a database trigger or an edge function), not from the browser.
-5. Keep keys server-side or use the backend's public/anon key with row-level security that only allows inserts.
+### Plan buttons
 
-Nothing else in the app needs to change. Remove the dev-only `+error` test hook when the mock goes.
-
-**Testing the mock:** in dev, an email whose name part ends in `+error` (for example `test+error@example.com`) returns the Error state. To start over, delete the `rovai.waitlist` key in DevTools → Application → Local storage.
+With `VITE_PAYMENTS_ENABLED=true`, the plan buttons link to `${VITE_APP_URL}/subscribe?plan=<slug>` (slugs `free`, `member`, `premium`) and the "Memberships open after early access" note is hidden. Otherwise they scroll to the waitlist form.
 
 ### Analytics
 
