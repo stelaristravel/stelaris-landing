@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-brand="stelaris">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rovai — Your journey, perfectly mapped</title>
+    <title>Stelaris — Your journey, perfectly mapped</title>
     <meta
       name="description"
-      content="Plan trips with AI, keep every booking and document in one place, and follow your trip day by day. Join the Rovai waitlist."
+      content="Plan trips with AI, keep every booking and document in one place, and follow your trip day by day. Join the Stelaris waitlist."
     />
-    <meta name="theme-color" content="#f6f4ee" />
+    <meta name="theme-color" content="#F1F2F4" />
 
-    <!-- Brand preview (src/lib/brandPreview.ts): apply the saved proposal before first paint. -->
+    <!-- Brand preview (src/lib/brandPreview.ts): Stelaris is the default (data-brand on <html>).
+         If the visitor picked Rovai, switch before first paint. -->
     <script>
       try {
         // 'estelaris' is the proposal's earlier spelling: keep a saved choice working.
         if (localStorage.getItem('rovai.brand') === 'estelaris') localStorage.setItem('rovai.brand', 'stelaris')
-        if (localStorage.getItem('rovai.brand') === 'stelaris') {
-          document.documentElement.dataset.brand = 'stelaris'
-          document.querySelector('meta[name="theme-color"]').content = '#F1F2F4'
+        if (localStorage.getItem('rovai.brand') === 'rovai') {
+          delete document.documentElement.dataset.brand
+          document.querySelector('meta[name="theme-color"]').content = '#f6f4ee'
         }
       } catch (e) {}
     </script>
 
-    <!-- Icons from the Rovai mark (interim trace; replace with Paz's vector, BRAND.md s6). -->
+    <!-- Icons from the Stelaris mark (interim trace; replace with the vector, BRAND.md s15). -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -31,25 +32,25 @@
          PLACEHOLDER: once the domain is known, make og:image / twitter:image absolute
          (https://<domain>/og-image.png) and add og:url and <link rel="canonical">. -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Rovai" />
-    <meta property="og:title" content="Rovai — Your journey, perfectly mapped" />
+    <meta property="og:site_name" content="Stelaris" />
+    <meta property="og:title" content="Stelaris — Your journey, perfectly mapped" />
     <meta
       property="og:description"
-      content="Plan trips with AI, keep every booking and document in one place, and follow your trip day by day. Join the Rovai waitlist."
+      content="Plan trips with AI, keep every booking and document in one place, and follow your trip day by day. Join the Stelaris waitlist."
     />
     <meta property="og:image" content="/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rovai: Every trip, kept in one calm place." />
+    <meta property="og:image:alt" content="Stelaris: Every trip, kept in one calm place." />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rovai — Your journey, perfectly mapped" />
+    <meta name="twitter:title" content="Stelaris — Your journey, perfectly mapped" />
     <meta
       name="twitter:description"
-      content="Plan trips with AI, keep every booking and document in one place, and follow your trip day by day. Join the Rovai waitlist."
+      content="Plan trips with AI, keep every booking and document in one place, and follow your trip day by day. Join the Stelaris waitlist."
     />
     <meta name="twitter:image" content="/og-image.png" />
-    <meta name="twitter:image:alt" content="Rovai: Every trip, kept in one calm place." />
+    <meta name="twitter:image:alt" content="Stelaris: Every trip, kept in one calm place." />
   </head>
   <body>
     <div id="root"></div>

@@ -152,11 +152,11 @@ Hover only applies where a pointer can hover (no sticky hover on phones). By req
 
 Every control is at least 44 px tall on touch, has a visible focus ring and a label.
 
-## Brand preview (Rovai ↔ Stelaris)
+## Brand preview (Stelaris ↔ Rovai)
 
-The settings button in the nav switches the whole page between the two brand proposals, in this browser only (localStorage `rovai.brand`). How it works (`src/lib/brandPreview.ts`):
+**Stelaris is the default** (December 2026); Rovai is the alternative. The settings button in the nav switches the whole page between the two brand proposals, in this browser only (localStorage `rovai.brand`). How it works (`src/lib/brandPreview.ts`):
 
-- **Colors and shadows:** `<html data-brand="stelaris">` swaps the tokens (`brand/tokens.css`, Stelaris block). An inline script in `index.html` applies the saved choice before the first paint.
+- **Colors and shadows:** `<html data-brand="stelaris">` swaps the tokens (`brand/tokens.css`, Stelaris block). `index.html` ships that attribute; its inline script removes it before the first paint when the visitor picked Rovai.
 - **Mark:** `RovaiMark` renders both marks; CSS shows the active one (`[data-brand-only]`).
-- **Name:** every visible "Rovai" becomes "Stelaris" after the page loads, so the copy stays written once in `copy.ts`. Anything inside `[data-brand-keep]` is left alone.
+- **Name:** the copy is written once, as "Stelaris", in `copy.ts` (and prerendered that way). When Rovai is picked, every visible "Stelaris" becomes "Rovai" after the page loads. Anything inside `[data-brand-keep]` is left alone.
 - Tiles and buttons read their shadows from hooks (`--shadow-tile`, `--shadow-button`…): `none` for Rovai, the card shadows for Stelaris.

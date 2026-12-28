@@ -4,11 +4,13 @@ import { useEffect, useSyncExternalStore } from 'react'
  * Brand preview: switch the whole landing between the two proposals, Rovai and Stelaris, to compare
  * them side by side without keeping two copies of the site (BRAND.md §15).
  *
- * - Colors and elevation: <html data-brand="stelaris"> swaps the tokens (brand/tokens.css).
- *   index.html sets the attribute before first paint, so there is no flash.
+ * Stelaris is the default (December 2026); Rovai is the alternative a visitor can pick.
+ * - Colors and elevation: <html data-brand="stelaris"> swaps the tokens (brand/tokens.css). index.html
+ *   ships the attribute and drops it before first paint when Rovai was picked, so there is no flash.
  * - Marks: components render both marks and CSS shows the one for the active brand ([data-brand-only]).
- * - Name: every visible "Rovai" (text, alt, aria-label, title, the tab title) becomes "Stelaris".
- *   Copy stays written once, in content/copy.ts. Subtrees marked [data-brand-keep] are left alone.
+ * - Name: copy is written once, as "Stelaris", in content/copy.ts. When Rovai is picked, every visible
+ *   "Stelaris" (text, alt, aria-label, title, the tab title) becomes "Rovai". Subtrees marked
+ *   [data-brand-keep] are left alone.
  *
  * The choice is kept in this browser only (localStorage). Turn the switch off with SHOW_BRAND_SWITCH.
  */
@@ -20,6 +22,9 @@ export const BRANDS = {
 } as const
 
 export type BrandKey = keyof typeof BRANDS
+
+/** The brand the page is written and prerendered in. */
+export const DEFAULT_BRAND: BrandKey = 'stelaris'
 
 const STORAGE_KEY = 'rovai.brand'
 const listeners = new Set<() => void>()
@@ -42,7 +47,7 @@ export function setBrand(brand: BrandKey) {
   listeners.forEach((l) => l())
 }
 
-/** The active brand. Renders as Rovai on the server and during hydration, then the real value. */
+/** The active brand. Renders as the default on the server and during hydration, then the real value. */
 export function useBrand() {
   return useSyncExternalStore(
     (cb) => {
@@ -50,7 +55,7 @@ export function useBrand() {
       return () => listeners.delete(cb)
     },
     read,
-    () => 'rovai' as BrandKey,
+    () => DEFAULT_BRAND,
   )
 }
 
@@ -104,13 +109,14 @@ export function useBrandNameSwap() {
     // their text before React has hydrated them is a hydration mismatch (React error #418, and React
     // throws that HTML away), so the first pass waits until the page is idle, after hydration.
     const first = () => {
-      if (read() === 'stelaris') swapName(document.documentElement, 'stelaris')
+      const brand = read()
+      if (brand !== DEFAULT_BRAND) swapName(document.documentElement, brand)
     }
     const idle = typeof window.requestIdleCallback === 'function'
     const id = idle ? window.requestIdleCallback(first, { timeout: 3000 }) : window.setTimeout(first, 1200)
     const observer = new MutationObserver((records) => {
       const brand = read()
-      if (brand === 'rovai') return
+      if (brand === DEFAULT_BRAND) return
       for (const r of records) {
         if (r.type === 'childList') r.addedNodes.forEach((n) => swapName(n, brand))
         else swapName(r.target, brand)

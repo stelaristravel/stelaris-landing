@@ -1,23 +1,23 @@
 <!doctype html>
 <!--
-  Source for public/og-image.png (LANDING_SPEC §5: 1200×630, olive mark on paper + headline).
+  Source for public/og-image.png (LANDING_SPEC §5: 1200×630, brand mark on paper + headline).
   Not part of the site build. To regenerate, with `npm run dev` running:
     ../.claude/skills/impeccable/scripts/impeccable.cmd shot http://localhost:5173/og/og-image.html --viewport 1200x630 --out og/out
   then copy og/out/1200x630.png to public/og-image.png.
   Uses the same fonts and tokens as the site (src/index.css).
 -->
-<html lang="en">
+<html lang="en" data-brand="stelaris">
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex" />
-    <title>Rovai — Open Graph image source</title>
+    <title>Stelaris — Open Graph image source</title>
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body class="m-0 overflow-hidden">
     <main class="paper-grain relative isolate flex h-[630px] w-[1200px] flex-col justify-between overflow-hidden bg-paper px-[88px] py-[76px]">
       <div class="flex items-center gap-4 text-olive-600">
         <img src="/favicon.svg" alt="" width="64" height="64" />
-        <span class="font-display text-[44px] leading-none font-[450] tracking-(--tracking-heading) text-ink">Rovai</span>
+        <span class="font-display text-[44px] leading-none font-[450] tracking-(--tracking-heading) text-ink">Stelaris</span>
       </div>
 
       <div>
@@ -34,7 +34,7 @@
         Your journey, perfectly mapped.
       </p>
 
-      <!-- Faint compass mark on the right, like a stamp on a field notebook page. -->
+      <!-- Faint Stelaris mark on the right, like a stamp on a field notebook page. -->
       <img
         src="/favicon.svg"
         alt=""

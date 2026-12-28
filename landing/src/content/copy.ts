@@ -36,9 +36,9 @@ export const SHOW_BRAND_SWITCH = true
 // ---------------------------------------------------------------------------
 
 export const brand = {
-  name: 'Rovai',
+  name: 'Stelaris',
   tagline: 'Your journey, perfectly mapped.',
-  logoAlt: 'Rovai — Your journey, perfectly mapped',
+  logoAlt: 'Stelaris — Your journey, perfectly mapped',
 } as const
 
 export const a11y = {
@@ -77,7 +77,7 @@ export const nav = {
   ],
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
-  home: 'Rovai home',
+  home: 'Stelaris home',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -122,11 +122,11 @@ export const waitlist = {
 export const hero = {
   stamp: 'Early access',
   title: 'Every trip, kept in one calm place.',
-  sub: 'Plan with AI, keep every document and booking organized, and follow your trip day by day. Or let the Rovai team plan and book it for you.',
+  sub: 'Plan with AI, keep every document and booking organized, and follow your trip day by day. Or let the Stelaris team plan and book it for you.',
   proof: 'Built by travel professionals.',
   /** Hero orbit (v1.1): the phone with the ring of trip cards around it. */
   orbitLabel:
-    'The Rovai itinerary on a phone, circled by trip cards: a flight, a passport, a boarding pass, a boat tour, bookings and postcards',
+    'The Stelaris itinerary on a phone, circled by trip cards: a flight, a passport, a boarding pass, a boat tour, bookings and postcards',
   /** Circular stamp that turns slowly beside the headline. */
   badge: 'Plan · Keep · Follow · Every trip ·',
   // Collage fragments (static demo data, based on Paz's mockups)
@@ -152,7 +152,7 @@ export const problem = {
     'Plans in notes and screenshots.',
     'Documents you can’t find at the gate.',
   ],
-  closing: 'Rovai puts it all in one place.',
+  closing: 'Stelaris puts it all in one place.',
 } as const
 
 export const howItWorks = {
@@ -161,7 +161,7 @@ export const howItWorks = {
   steps: [
     { title: 'Tell us where', body: 'Destination, dates, who’s coming.' },
     { title: 'Swipe what you love', body: 'Keep the activities you like, skip the rest.' },
-    { title: 'Run your itinerary', body: 'Rovai builds a day-by-day plan around distances and opening hours.' },
+    { title: 'Run your itinerary', body: 'Stelaris builds a day-by-day plan around distances and opening hours.' },
     { title: 'Travel with everything in hand', body: 'Bookings, documents and reminders, in order.' },
   ],
 } as const
@@ -177,11 +177,11 @@ export const features = {
     swipe: { title: 'Swipe to plan', body: 'Keep what you love. Skip the rest.' },
     wallet: {
       title: 'Travel Wallet',
-      body: 'Upload or scan a passport, visa or boarding pass. Rovai recognizes it and files it for you.',
+      body: 'Upload or scan a passport, visa or boarding pass. Stelaris recognizes it and files it for you.',
     },
     timeline: { title: 'Your trip, hour by hour', body: 'A clear timeline for every day of the trip.' },
     alerts: { title: 'Alerts that matter', body: 'Check-in reminders, weather and official travel advisories.' },
-    team: { title: 'A real travel team', body: 'Members get trips planned, quoted and booked by Rovai advisors.' },
+    team: { title: 'A real travel team', body: 'Members get trips planned, quoted and booked by Stelaris advisors.' },
   },
 } as const
 
@@ -201,13 +201,13 @@ export const twoWays = {
   },
   withRovai: {
     plan: 'Member',
-    title: 'Let Rovai handle it',
+    title: 'Let Stelaris handle it',
     items: ['Our team plans, quotes and books', 'You approve or request changes in the app'],
   },
 } as const
 
 /**
- * Reviews (v1.1). SAMPLE CONTENT ONLY. Rovai has no travelers yet, so these reviews were written to
+ * Reviews (v1.1). SAMPLE CONTENT ONLY. Stelaris has no travelers yet, so these reviews were written to
  * show the layout; they are not from real people. While `sample` is true each card carries a
  * visible "Sample" tag and the section says so. Before launch, replace them with real reviews
  * (with each person's written permission) and set `sample: false` on those, or set SHOW_REVIEWS to
@@ -318,7 +318,7 @@ export const plans = {
       name: 'Member',
       price: 'US$59.99',
       highlighted: true,
-      items: ['Everything in Free', 'Rovai team plans & quotes', 'Approve or request changes', 'Team books your trip'],
+      items: ['Everything in Free', 'Stelaris team plans & quotes', 'Approve or request changes', 'Team books your trip'],
     },
     {
       key: 'premium',
@@ -340,15 +340,15 @@ export const about = {
   stamp: 'Who we are',
   title: 'Made by someone who has planned trips for a living.',
   // PLACEHOLDER until Paz sends her story (BRAND §13.5).
-  body: 'Rovai was founded by María Paz after years in the travel industry. She saw the same problem again and again: great trips, scattered across too many places. Rovai is the tool she wanted for her own clients: organized, calm and backed by real people.',
+  body: 'Stelaris was founded by María Paz after years in the travel industry. She saw the same problem again and again: great trips, scattered across too many places. Stelaris is the tool she wanted for her own clients: organized, calm and backed by real people.',
   builtWith: 'Designed and built with ADDSTRATEGIC.',
   // PLACEHOLDER until Paz sends a photo (BRAND §13.5).
-  photoAlt: 'Portrait of María Paz, founder of Rovai',
+  photoAlt: 'Portrait of María Paz, founder of Stelaris',
   photoPending: 'Photo coming soon',
 } as const
 
 export const trust = {
-  title: 'Why Rovai',
+  title: 'Why Stelaris',
   items: [
     { title: 'One place', body: 'Plans, bookings and documents together.' },
     { title: 'Real people', body: 'A travel team behind every member trip.' },
@@ -366,7 +366,7 @@ export const faq = {
   contactLead: 'Something else on your mind? Write to us at',
   items: [
     {
-      q: 'When can I use Rovai?',
+      q: 'When can I use Stelaris?',
       a: 'We’re opening early access in stages. Join the waitlist and we’ll email you when it’s your turn.',
     },
     { q: 'Is there a free plan?', a: 'Yes. You can plan trips, use the Travel Wallet and get alerts for free.' },
@@ -375,14 +375,14 @@ export const faq = {
       a: 'Our team plans, quotes and books your trip. You approve everything in the app. Premium adds a dedicated agent, available 365 days.',
     },
     {
-      q: 'Do I book flights and hotels inside Rovai?',
-      a: 'On the free plan, Rovai sends you to trusted partner sites with your trip details already filled in. Members have bookings handled by our team.',
+      q: 'Do I book flights and hotels inside Stelaris?',
+      a: 'On the free plan, Stelaris sends you to trusted partner sites with your trip details already filled in. Members have bookings handled by our team.',
     },
     {
       q: 'How are my documents protected?',
       a: 'Documents are stored encrypted and are only visible to you and, for members, your advisor.',
     },
-    { q: 'Where is Rovai available?', a: 'Rovai launches in English for travelers based in the United States.' },
+    { q: 'Where is Stelaris available?', a: 'Stelaris launches in English for travelers based in the United States.' },
   ],
 } as const
 
@@ -402,40 +402,40 @@ export const footer = {
     { label: 'Cookies', href: '/cookies' },
   ],
   // PLACEHOLDER: legal name pending (BRAND §13.7).
-  copyright: '© 2026 Rovai. All rights reserved.',
+  copyright: '© 2026 Stelaris. All rights reserved.',
   creditLead: 'Developed in collaboration with',
   creditName: 'ADDSTRATEGIC',
   creditHref: 'https://www.addstrategic.com/',
   contactLabel: 'Contact',
   navLabel: 'Footer',
-  socialLabel: (name: string) => `Rovai on ${name}`,
+  socialLabel: (name: string) => `Stelaris on ${name}`,
 } as const
 
 export type LegalSection = { title: string; paras: readonly string[]; items?: readonly string[] }
 
 /**
  * Legal pages (/terms, /privacy, /cookies). Layout modeled on Stripe's legal center (sidebar of
- * documents, last-updated line, summary box, numbered sections); the wording is Rovai's own.
+ * documents, last-updated line, summary box, numbered sections); the wording is Stelaris's own.
  * PLACEHOLDER: plain-language working drafts based only on what the landing does today and what the
  * spec says the app will do. Legal counsel writes the final text (BRAND §13); nothing here is in effect.
  */
 export const legal = {
   draftNotice: 'Draft — pending legal review',
-  back: 'Back to Rovai',
+  back: 'Back to Stelaris',
   navLabel: 'Legal',
   onThisPage: 'On this page',
   lastUpdatedLabel: 'Last updated:',
   lastUpdated: 'Draft, not yet in effect',
   summaryTitle: 'In short',
   draftNote:
-    'This is a working draft in plain language. It is not in effect yet and will be reviewed by legal counsel before Rovai opens early access.',
+    'This is a working draft in plain language. It is not in effect yet and will be reviewed by legal counsel before Stelaris opens early access.',
   contactTitle: 'Contact',
   contactLead: 'Questions about this page? Write to us at',
   pages: {
     terms: {
       title: 'Terms of use',
       summary: [
-        'These terms will apply when you use Rovai: this website, the waitlist and the app once it opens.',
+        'These terms will apply when you use Stelaris: this website, the waitlist and the app once it opens.',
         'Joining the waitlist is free and does not commit you to anything.',
         'Bookings on partner sites follow the partner’s terms; bookings our team makes for members happen only after you approve the quote.',
       ],
@@ -443,18 +443,18 @@ export const legal = {
         {
           title: 'About these terms',
           paras: [
-            'These terms explain the rules for using Rovai and what you can expect from us. By using the website, joining the waitlist or using the app, you agree to them.',
+            'These terms explain the rules for using Stelaris and what you can expect from us. By using the website, joining the waitlist or using the app, you agree to them.',
           ],
         },
         {
-          title: 'Who can use Rovai',
+          title: 'Who can use Stelaris',
           paras: [
-            'At launch, Rovai is for adults (18 or older) based in the United States. Please give us accurate information and keep it up to date.',
+            'At launch, Stelaris is for adults (18 or older) based in the United States. Please give us accurate information and keep it up to date.',
           ],
         },
         {
           title: 'Early access and the waitlist',
-          paras: ['We are opening Rovai in stages. Joining the waitlist means we will email you about early access.'],
+          paras: ['We are opening Stelaris in stages. Joining the waitlist means we will email you about early access.'],
           items: [
             'It does not guarantee access, a place in line or a date.',
             'We may change, pause or end early access.',
@@ -474,28 +474,28 @@ export const legal = {
           ],
           items: [
             'Free: plan and organize your trips yourself.',
-            'Member and Premium: monthly memberships with help from the Rovai team.',
+            'Member and Premium: monthly memberships with help from the Stelaris team.',
             'Refund and cancellation rules will be set out here before memberships open.',
           ],
         },
         {
           title: 'Trip planning and bookings',
           paras: [
-            'Itineraries suggested by Rovai, including AI suggestions, are a starting point. Check opening hours, distances, entry rules and prices before you rely on them.',
-            'On the free plan you book on partner sites, under the partner’s own terms. For members, the Rovai team prepares a quote and books only after you approve it; the terms of the airline, hotel or other supplier still apply to that booking.',
+            'Itineraries suggested by Stelaris, including AI suggestions, are a starting point. Check opening hours, distances, entry rules and prices before you rely on them.',
+            'On the free plan you book on partner sites, under the partner’s own terms. For members, the Stelaris team prepares a quote and books only after you approve it; the terms of the airline, hotel or other supplier still apply to that booking.',
           ],
         },
         {
           title: 'Travel documents and advisories',
           paras: [
-            'You are responsible for having valid passports, visas and other documents for your trip. Travel advisories in Rovai come from official sources and are for information only; they may not reflect the latest changes.',
+            'You are responsible for having valid passports, visas and other documents for your trip. Travel advisories in Stelaris come from official sources and are for information only; they may not reflect the latest changes.',
           ],
         },
         {
-          title: 'Using Rovai fairly',
+          title: 'Using Stelaris fairly',
           paras: ['Please do not:'],
           items: [
-            'use Rovai for anything unlawful or harmful;',
+            'use Stelaris for anything unlawful or harmful;',
             'upload documents that are not yours without the owner’s permission;',
             'try to break, overload or copy the service, or collect data from it automatically.',
           ],
@@ -503,25 +503,25 @@ export const legal = {
         {
           title: 'Your content',
           paras: [
-            'What you add to Rovai (trip details, notes, documents) stays yours. You allow us to store and use it only to run the service for you, as described in our privacy policy.',
+            'What you add to Stelaris (trip details, notes, documents) stays yours. You allow us to store and use it only to run the service for you, as described in our privacy policy.',
           ],
         },
         {
           title: 'Our service',
           paras: [
-            'The Rovai name, logo, design and software belong to us. If you send us ideas or feedback, we may use them to improve Rovai without owing you anything.',
+            'The Stelaris name, logo, design and software belong to us. If you send us ideas or feedback, we may use them to improve Stelaris without owing you anything.',
           ],
         },
         {
           title: 'Limits of our responsibility',
           paras: [
-            'We work to keep Rovai accurate and available, but we cannot promise it will always be free of errors or interruptions, and we are not responsible for what travel suppliers do. The exact limits of our liability will be set out here by legal counsel.',
+            'We work to keep Stelaris accurate and available, but we cannot promise it will always be free of errors or interruptions, and we are not responsible for what travel suppliers do. The exact limits of our liability will be set out here by legal counsel.',
           ],
         },
         {
           title: 'Ending your use',
           paras: [
-            'You can stop using Rovai and ask us to delete your account at any time. We may suspend or close an account that breaks these terms.',
+            'You can stop using Stelaris and ask us to delete your account at any time. We may suspend or close an account that breaks these terms.',
           ],
         },
         {
@@ -542,14 +542,14 @@ export const legal = {
       title: 'Privacy policy',
       summary: [
         'Today we only collect what you type into the waitlist form and basic information about how the site is used.',
-        'We use it to email you about early access and to improve Rovai. We do not sell your personal information.',
+        'We use it to email you about early access and to improve Stelaris. We do not sell your personal information.',
         'You can unsubscribe, or ask us to see, correct or delete your information, at any time.',
       ],
       sections: [
         {
           title: 'What this policy covers',
           paras: [
-            'This policy explains what personal information Rovai collects, why, and the choices you have. It covers this website, the waitlist and, once it opens, the Rovai app.',
+            'This policy explains what personal information Stelaris collects, why, and the choices you have. It covers this website, the waitlist and, once it opens, the Stelaris app.',
           ],
         },
         {
@@ -581,22 +581,22 @@ export const legal = {
           paras: ['We use it to:'],
           items: [
             'email you about early access and, if you join, about your account;',
-            'run Rovai and the services you ask for, including bookings our team makes for members;',
+            'run Stelaris and the services you ask for, including bookings our team makes for members;',
             'improve the site and the app;',
-            'keep Rovai secure and meet legal obligations.',
+            'keep Stelaris secure and meet legal obligations.',
           ],
         },
         {
           title: 'Travel documents',
           paras: [
-            'Documents you upload are for your trips. They are visible to you and, for members, to the Rovai advisors handling your trip. How they are protected and how long they are kept will be described here before the app opens.',
+            'Documents you upload are for your trips. They are visible to you and, for members, to the Stelaris advisors handling your trip. How they are protected and how long they are kept will be described here before the app opens.',
           ],
         },
         {
           title: 'Who we share it with',
           paras: ['We do not sell your personal information. We share it only:'],
           items: [
-            'with service providers that help us run Rovai (for example hosting, email and analytics), under contract;',
+            'with service providers that help us run Stelaris (for example hosting, email and analytics), under contract;',
             'with airlines, hotels and other suppliers when you ask us to book for you;',
             'when the law requires it.',
           ],
@@ -615,7 +615,7 @@ export const legal = {
         },
         {
           title: 'Children',
-          paras: ['Rovai is not meant for children, and we do not knowingly collect information from anyone under 18.'],
+          paras: ['Stelaris is not meant for children, and we do not knowingly collect information from anyone under 18.'],
         },
         {
           title: 'Changes to this policy',
@@ -677,7 +677,7 @@ export type LegalPageKey = keyof typeof legal.pages
 
 export const demo = {
   trip: { place: 'Santorini, Greece', dates: 'May 20 – 27, 2027' },
-  phoneLabel: 'Rovai itinerary screen for a Santorini trip, May 20 to 27',
+  phoneLabel: 'Stelaris itinerary screen for a Santorini trip, May 20 to 27',
   itinerary: {
     title: 'Your itinerary',
     tabs: ['Itinerary', 'Map'],
@@ -747,7 +747,7 @@ export const demo = {
   team: {
     advisor: 'María P.',
     initials: 'MP',
-    role: 'Rovai advisor',
+    role: 'Stelaris advisor',
     message: 'Your quote for Santorini is ready.',
     quote: { title: '7 nights · Oia hotel, transfers, sailing tour', price: '$4,180', per: 'for 2' },
     status: 'Quote ready',
@@ -814,7 +814,7 @@ export const play = {
     keepStamp: 'Keep',
     skipStamp: 'Skip',
     doneTitle: (kept: number) => (kept === 1 ? 'You kept 1 activity' : `You kept ${kept} activities`),
-    doneBody: 'Rovai fits them into your days.',
+    doneBody: 'Stelaris fits them into your days.',
     restart: 'Start over',
     kept: (title: string) => `Kept: ${title}`,
     skipped: (title: string) => `Skipped: ${title}`,
@@ -907,7 +907,7 @@ export const play = {
       'Plans in one day-by-day itinerary.',
       'Documents a tap away at the gate.',
     ],
-    tidy: 'Put it all in Rovai',
+    tidy: 'Put it all in Stelaris',
     mess: 'Show the mess again',
   },
   twoWays: {
@@ -921,9 +921,9 @@ export const play = {
     flip: 'Turn the postcard over',
     flipBack: 'Turn it back',
     to: 'To: every traveler',
-    message: 'Great trips shouldn’t be scattered across too many places. We built Rovai to keep yours in one.',
-    from: 'The Rovai team',
-    postmark: 'Rovai · 2027',
+    message: 'Great trips shouldn’t be scattered across too many places. We built Stelaris to keep yours in one.',
+    from: 'The Stelaris team',
+    postmark: 'Stelaris · 2027',
   },
   trust: {
     doc: 'Passport',

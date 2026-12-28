@@ -85,12 +85,12 @@ function RovaiCompass({ size = 32, className = 'text-olive-600', title }: RovaiM
   )
 }
 
-/** Mark + "Rovai" set in Fraunces: the compact header form (BRAND.md §6). */
+/** Mark + brand name ("Stelaris" by default; the brand preview swaps it) set in Fraunces: the compact header form (BRAND.md §6). */
 export function RovaiWordmarkInline({ size = 30, className = '' }: { size?: number; className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <RovaiMark size={size} className="text-current" />
-      <span className="font-display text-[1.375rem] leading-none font-[450] tracking-(--tracking-heading)">Rovai</span>
+      <span className="font-display text-[1.375rem] leading-none font-[450] tracking-(--tracking-heading)">Stelaris</span>
     </span>
   )
 }
