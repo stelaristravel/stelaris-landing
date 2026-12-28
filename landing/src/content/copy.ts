@@ -11,8 +11,8 @@
 /** Show planned prices on the Plans section. Pending Paz's decision (BRAND §13.8). */
 export const SHOW_PLANNED_PRICES = true
 
-/** PLACEHOLDER: Paz to confirm the contact address (BRAND §13.7). `.example` is a reserved, undeliverable domain. */
-export const CONTACT_EMAIL = 'hello@rovai.example'
+/** Contact address confirmed December 2026 (BRAND §13.7). Used in the FAQ, footer and legal pages. */
+export const CONTACT_EMAIL = 'stelaris.travel@gmail.com'
 
 /** PLACEHOLDER: Paz to send handles (BRAND §13.7). Empty href = hidden in the footer. */
 export const SOCIAL_LINKS: ReadonlyArray<{ label: 'Instagram' | 'Facebook' | 'LinkedIn'; href: string }> = [

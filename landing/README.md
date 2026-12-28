@@ -59,7 +59,7 @@ Every visible string is in `src/content/copy.ts`, grouped by section in page ord
 | Flag | What it does |
 |---|---|
 | `SHOW_PLANNED_PRICES` | `true`: Plans shows US$0 / US$59.99 / US$199.99 per month with a "Planned pricing" stamp. `false`: Plans shows features only with a "Coming soon" stamp. |
-| `CONTACT_EMAIL` | The address used in the FAQ, footer and legal pages. Currently `hello@rovai.example`, a placeholder that receives no mail. |
+| `CONTACT_EMAIL` | The address used in the FAQ, footer and legal pages. Currently `stelaris.travel@gmail.com`. |
 | `SOCIAL_LINKS` | Instagram / Facebook / LinkedIn. A link with an empty `href` is not rendered. |
 | `SHOW_BUILT_WITH` | Shows or hides the "Designed and built with …" credit in About. |
 | `SHOW_BRAND_SWITCH` | Shows the settings button (top right of the nav and legal pages) that switches the page between the Rovai and Stelaris proposals (BRAND.md §15). Review tool: set to `false` before launch. |
