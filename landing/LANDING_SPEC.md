@@ -112,7 +112,7 @@ Each tile holds a small, real UI fragment (not a screenshot): a timeline snippet
 ### 3.6 Two ways to travel (self-service vs. with Rovai)
 Two side-by-side tiles:
 - **Plan it yourself (Free):** wizard, swipe, AI itinerary, wallet, timeline, alerts; book on partner sites with links already filled in.
-- **Let Rovai handle it (Member):** everything in Free, plus our team plans, quotes and books, and you approve or request changes in the app.
+- **Let Rovai handle it (Member):** our team plans, quotes and books, and you approve or request changes in the app. (Paz, December 2026: no “Everything in Free” line on this tile.)
 
 ### 3.7 Plans — `#plans`
 Three cards: **Free** · **Member** · **Premium**.
@@ -124,7 +124,7 @@ Three cards: **Free** · **Member** · **Premium**.
 **Plan content:**
 - **Free:** trip wizard & swipe · AI itinerary + map · Travel Wallet · timeline & alerts · book on partner sites.
 - **Member:** everything in Free · Rovai team plans & quotes · approve or request changes · team books your trip.
-- **Premium:** everything in Member · dedicated travel agent · available every weekday (Mon–Fri) · priority handling.
+- **Premium:** everything in Member · dedicated travel agent · available 365 days · priority handling.
 
 ### 3.8 About — `#about` (who created it, and why)
 - **Layout:** 2-column bento. Left: Paz’s photo in a postcard frame (placeholder until provided). Right: text.
@@ -143,7 +143,7 @@ Don’t claim certifications, partners or user counts that don’t exist yet.
 ### 3.10 FAQ — `#faq` (accordion, 6 items)
 1. **When can I use Rovai?** “We’re opening early access in stages. Join the waitlist and we’ll email you when it’s your turn.”
 2. **Is there a free plan?** “Yes. You can plan trips, use the Travel Wallet and get alerts for free.”
-3. **What does a membership add?** “Our team plans, quotes and books your trip. You approve everything in the app. Premium adds a dedicated agent on weekdays.”
+3. **What does a membership add?** “Our team plans, quotes and books your trip. You approve everything in the app. Premium adds a dedicated agent, available 365 days.”
 4. **Do I book flights and hotels inside Rovai?** “On the free plan, Rovai sends you to trusted partner sites with your trip details already filled in. Members have bookings handled by our team.”
 5. **How are my documents protected?** “Documents are stored encrypted and are only visible to you and, for members, your advisor.”
 6. **Where is Rovai available?** “Rovai launches in English for travelers based in the United States.”

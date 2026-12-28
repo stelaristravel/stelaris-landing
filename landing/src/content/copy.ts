@@ -202,7 +202,7 @@ export const twoWays = {
   withRovai: {
     plan: 'Member',
     title: 'Let Rovai handle it',
-    items: ['Everything in Free', 'Our team plans, quotes and books', 'You approve or request changes in the app'],
+    items: ['Our team plans, quotes and books', 'You approve or request changes in the app'],
   },
 } as const
 
@@ -328,7 +328,7 @@ export const plans = {
       items: [
         'Everything in Member',
         'Dedicated travel agent',
-        'Available every weekday (Mon–Fri)',
+        'Available 365 days',
         'Priority handling',
       ],
     },
@@ -372,7 +372,7 @@ export const faq = {
     { q: 'Is there a free plan?', a: 'Yes. You can plan trips, use the Travel Wallet and get alerts for free.' },
     {
       q: 'What does a membership add?',
-      a: 'Our team plans, quotes and books your trip. You approve everything in the app. Premium adds a dedicated agent on weekdays.',
+      a: 'Our team plans, quotes and books your trip. You approve everything in the app. Premium adds a dedicated agent, available 365 days.',
     },
     {
       q: 'Do I book flights and hotels inside Rovai?',
