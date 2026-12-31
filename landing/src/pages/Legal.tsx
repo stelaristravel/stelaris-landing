@@ -1,11 +1,10 @@
 import { ArrowLeft, ChevronDown, FileClock } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { BrandSwitch } from '../components/BrandSwitch'
 import { buttonClasses } from '../components/Button'
-import { RovaiWordmarkInline } from '../components/RovaiMark'
+import { StelarisWordmarkInline } from '../components/StelarisMark'
 import { Container } from '../components/Section'
 import { Stamp } from '../components/Stamp'
-import { CONTACT_EMAIL, SHOW_BRAND_SWITCH, a11y, brand, legal, nav, type LegalPageKey } from '../content/copy'
+import { CONTACT_EMAIL, a11y, brand, legal, nav, type LegalPageKey } from '../content/copy'
 import { cn } from '../lib/cn'
 import { ROUTES, mailto } from '../lib/links'
 import { Footer } from '../sections/Footer'
@@ -98,15 +97,13 @@ export default function LegalPage({ page }: { page: LegalPageKey }) {
             aria-label={nav.home}
             className="inline-flex rounded-sm text-ink focus-visible:outline-2 focus-visible:outline-olive-500"
           >
-            <RovaiWordmarkInline />
+            <StelarisWordmarkInline />
           </a>
           <div className="flex items-center gap-1.5">
-            <a href={ROUTES.home} className={buttonClasses('ghost', false, SHOW_BRAND_SWITCH ? '' : '-mr-3')}>
+            <a href={ROUTES.home} className={buttonClasses('ghost', false, '-mr-3')}>
               <ArrowLeft aria-hidden className="size-4" strokeWidth={1.75} />
-              {/* Phones: arrow only, so the brand switch fits; the label stays for screen readers. */}
-              <span className="sr-only sm:not-sr-only">{legal.back}</span>
+              <span>{legal.back}</span>
             </a>
-            {SHOW_BRAND_SWITCH && <BrandSwitch />}
           </div>
         </Container>
       </header>

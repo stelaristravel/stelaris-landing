@@ -2,10 +2,9 @@ import { Menu } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button, IconButton } from '../components/Button'
 import { Container } from '../components/Section'
-import { RovaiWordmarkInline } from '../components/RovaiMark'
+import { StelarisWordmarkInline } from '../components/StelarisMark'
 import { Sheet } from '../components/Sheet'
-import { BrandSwitch } from '../components/BrandSwitch'
-import { SHOW_BRAND_SWITCH, cta, nav } from '../content/copy'
+import { cta, nav } from '../content/copy'
 import { track } from '../lib/analytics'
 import { RouteLine } from '../components/RouteLine'
 import { cn } from '../lib/cn'
@@ -56,7 +55,7 @@ export function Nav() {
           aria-label={nav.home}
           className="-m-1 rounded-sm p-1 text-ink focus-visible:outline-2 focus-visible:outline-olive-500"
         >
-          <RovaiWordmarkInline size={30} />
+          <StelarisWordmarkInline size={30} />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -81,7 +80,6 @@ export function Nav() {
           <Button className="px-4 lg:hidden" onClick={() => join('nav_mobile')}>
             {cta.primaryShort}
           </Button>
-          {SHOW_BRAND_SWITCH && <BrandSwitch />}
           <IconButton label={nav.menuOpen} className="lg:hidden" onClick={() => setMenuOpen(true)}>
             <Menu className="size-5" strokeWidth={1.5} />
           </IconButton>
@@ -95,7 +93,7 @@ export function Nav() {
         title="Menu"
         titleHidden
         closeLabel={nav.menuClose}
-        headerStart={<RovaiWordmarkInline className="text-ink" />}
+        headerStart={<StelarisWordmarkInline className="text-ink" />}
       >
         <nav aria-label="Main">
           <ul className="flex flex-col border-t border-line">

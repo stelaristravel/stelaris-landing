@@ -83,16 +83,6 @@
     text-wrap: pretty;
   }
 
-  /* Brand preview (lib/brandPreview.ts): elements that belong to one proposal only. */
-  [data-brand-only='stelaris'],
-  :root[data-brand='stelaris'] [data-brand-only='rovai'] {
-    display: none;
-  }
-
-  :root[data-brand='stelaris'] [data-brand-only='stelaris'] {
-    display: revert;
-  }
-
   ::selection {
     background-color: var(--color-olive-200);
     color: var(--color-ink);

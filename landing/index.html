@@ -10,19 +10,6 @@
     />
     <meta name="theme-color" content="#F1F2F4" />
 
-    <!-- Brand preview (src/lib/brandPreview.ts): Stelaris is the default (data-brand on <html>).
-         If the visitor picked Rovai, switch before first paint. -->
-    <script>
-      try {
-        // 'estelaris' is the proposal's earlier spelling: keep a saved choice working.
-        if (localStorage.getItem('rovai.brand') === 'estelaris') localStorage.setItem('rovai.brand', 'stelaris')
-        if (localStorage.getItem('rovai.brand') === 'rovai') {
-          delete document.documentElement.dataset.brand
-          document.querySelector('meta[name="theme-color"]').content = '#f6f4ee'
-        }
-      } catch (e) {}
-    </script>
-
     <!-- Icons from the Stelaris mark (interim trace; replace with the vector, BRAND.md s15). -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />

@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import { Button } from '../components/Button'
 import { RouteLine } from '../components/RouteLine'
-import { RovaiMark } from '../components/RovaiMark'
+import { StelarisMark } from '../components/StelarisMark'
 import { Section } from '../components/Section'
 import { SectionHeader } from '../components/SectionHeader'
 import { play, problem } from '../content/copy'
@@ -85,7 +85,7 @@ export function Problem() {
           </ul>
           <div className="rv-rise mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 [--d:440ms] sm:mt-10">
             <p className="flex items-center gap-3">
-              <RovaiMark
+              <StelarisMark
                 size={28}
                 className={cn('transition-[rotate] duration-[640ms] ease-soft', tidy && 'rotate-[360deg]')}
               />

@@ -1,6 +1,6 @@
 import { useReveal } from '../lib/useReveal'
 import { RouteCurve } from '../components/RouteLine'
-import { RovaiMark } from '../components/RovaiMark'
+import { StelarisMark } from '../components/StelarisMark'
 import { Section } from '../components/Section'
 import { TextReveal } from '../components/TextReveal'
 import { WaitlistInline } from '../components/WaitlistInline'
@@ -21,7 +21,7 @@ export function FinalCTA() {
         className="sl-band relative isolate overflow-hidden rounded-xl bg-olive-700 shadow-(--shadow-tile-dark) px-6 py-12 text-white md:px-12 md:py-16 lg:px-16 lg:py-20"
       >
         <RouteCurve className="rv-draw-x pointer-events-none absolute [animation-duration:900ms] [--d:200ms] right-0 bottom-6 -z-10 hidden h-56 w-[55%] lg:block" />
-        <RovaiMark
+        <StelarisMark
           size={56}
           className="rv-stamp pointer-events-none absolute top-8 right-8 -z-10 hidden text-olive-200/60 [--d:700ms] md:block"
         />

@@ -1,6 +1,6 @@
 import { RotateCw } from 'lucide-react'
 import { useState } from 'react'
-import { RovaiMark } from '../components/RovaiMark'
+import { StelarisMark } from '../components/StelarisMark'
 import { cn } from '../lib/cn'
 import { useReveal } from '../lib/useReveal'
 import { BentoTile, Postcard } from '../components/BentoTile'
@@ -78,7 +78,7 @@ function FlipPostcard() {
                 aria-hidden
                 className="grid size-12 place-items-center rounded-xs border border-dashed border-line-strong"
               >
-                <RovaiMark size={26} />
+                <StelarisMark size={26} />
               </span>
             </div>
             <p className="mt-3 font-display text-[0.9375rem] leading-snug text-ink italic md:mt-5 md:text-xl">

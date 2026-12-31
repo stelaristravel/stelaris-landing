@@ -26,7 +26,7 @@ export function detectContactType(value: string): ContactType | null {
   return null
 }
 
-export const WAITLIST_JOINED_EVENT = 'rovai:waitlist-joined'
+export const WAITLIST_JOINED_EVENT = 'stelaris:waitlist-joined'
 
 const INVALID_PARAMETER = '22023'
 

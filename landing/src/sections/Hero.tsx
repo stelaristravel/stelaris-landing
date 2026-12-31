@@ -3,7 +3,7 @@ import { BentoTile, Postcard } from '../components/BentoTile'
 import { CheckinAlert } from '../components/fragments/Alerts'
 import { OrbitScene } from '../components/OrbitScene'
 import { RouteLine } from '../components/RouteLine'
-import { RovaiMark } from '../components/RovaiMark'
+import { StelarisMark } from '../components/StelarisMark'
 import { Container } from '../components/Section'
 import { Stamp } from '../components/Stamp'
 import { TextReveal } from '../components/TextReveal'
@@ -55,7 +55,7 @@ export function Hero() {
               </text>
             </svg>
             <span className="absolute inset-0 grid place-items-center">
-              <RovaiMark size={30} />
+              <StelarisMark size={30} />
             </span>
           </div>
 

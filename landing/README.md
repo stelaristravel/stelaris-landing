@@ -37,7 +37,7 @@ landing/
     content/photos.ts  photo URLs, sizes and credits
     sections/          one file per page section, in LANDING_SPEC §3 order
     components/        Button, Input, Chip, Stamp, BentoTile, SectionHeader, RouteLine,
-                       PhoneFrame, Accordion, Sheet, WaitlistInline, RovaiMark/RovaiLockup
+                       PhoneFrame, Accordion, Sheet, WaitlistInline, StelarisMark
     components/fragments/  small static app UI pieces (itinerary, map, wallet rows, check-in alert)
     components/demos/  the interactive demos inside the Features tiles, plus their shared
                        controls (ui.tsx: DemoButton, Segmented, Switch, Demo)
@@ -62,7 +62,6 @@ Every visible string is in `src/content/copy.ts`, grouped by section in page ord
 | `CONTACT_EMAIL` | The address used in the FAQ, footer and legal pages. Currently `stelaris.travel@gmail.com`. |
 | `SOCIAL_LINKS` | Instagram / Facebook / LinkedIn. A link with an empty `href` is not rendered. |
 | `SHOW_BUILT_WITH` | Shows or hides the "Designed and built with …" credit in About. |
-| `SHOW_BRAND_SWITCH` | Shows the settings button (top right of the nav and legal pages) that switches the page between the Rovai and Stelaris proposals (BRAND.md §15). Review tool: set to `false` before launch. |
 
 ## The waitlist
 
@@ -152,11 +151,6 @@ Hover only applies where a pointer can hover (no sticky hover on phones). By req
 
 Every control is at least 44 px tall on touch, has a visible focus ring and a label.
 
-## Brand preview (Stelaris ↔ Rovai)
+## Brand
 
-**Stelaris is the default** (December 2026); Rovai is the alternative. The settings button in the nav switches the whole page between the two brand proposals, in this browser only (localStorage `rovai.brand`). How it works (`src/lib/brandPreview.ts`):
-
-- **Colors and shadows:** `<html data-brand="stelaris">` swaps the tokens (`brand/tokens.css`, Stelaris block). `index.html` ships that attribute; its inline script removes it before the first paint when the visitor picked Rovai.
-- **Mark:** `RovaiMark` renders both marks; CSS shows the active one (`[data-brand-only]`).
-- **Name:** the copy is written once, as "Stelaris", in `copy.ts` (and prerendered that way). When Rovai is picked, every visible "Stelaris" becomes "Rovai" after the page loads. Anything inside `[data-brand-keep]` is left alone.
-- Tiles and buttons read their shadows from hooks (`--shadow-tile`, `--shadow-button`…): `none` for Rovai, the card shadows for Stelaris.
+The brand is **Stelaris**. Colors and shadows come from `<html data-brand="stelaris">`, which applies the Stelaris block in `brand/tokens.css`; keep that attribute. The mark is `StelarisMark` (`src/components/StelarisMark.tsx`).

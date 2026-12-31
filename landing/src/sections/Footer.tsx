@@ -1,6 +1,6 @@
 import { Mail } from 'lucide-react'
 import { Container } from '../components/Section'
-import { RovaiWordmarkInline } from '../components/RovaiMark'
+import { StelarisWordmarkInline } from '../components/StelarisMark'
 import { TextReveal } from '../components/TextReveal'
 import { CONTACT_EMAIL, SOCIAL_LINKS, brand, footer, nav } from '../content/copy'
 import { SECTION_IDS, mailto } from '../lib/links'
@@ -23,7 +23,7 @@ export function Footer() {
             aria-label={nav.home}
             className="inline-flex rounded-sm text-ink focus-visible:outline-2 focus-visible:outline-olive-500"
           >
-            <RovaiWordmarkInline />
+            <StelarisWordmarkInline />
           </a>
           <TextReveal
             as="p"

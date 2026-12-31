@@ -24,13 +24,6 @@ export const SOCIAL_LINKS: ReadonlyArray<{ label: 'Instagram' | 'Facebook' | 'Li
 /** Optional line in About (LANDING_SPEC §3.8); Paz to decide. */
 export const SHOW_BUILT_WITH = true
 
-/**
- * Brand preview switch in the nav (settings button, top right): flips the whole page between the
- * two proposals, Rovai and Stelaris, for review (BRAND.md §15). Review tool only: set to false
- * before launch.
- */
-export const SHOW_BRAND_SWITCH = true
-
 // ---------------------------------------------------------------------------
 // Shared
 // ---------------------------------------------------------------------------
@@ -48,15 +41,6 @@ export const a11y = {
 export const cta = {
   primary: 'Join the waitlist',
   primaryShort: 'Join',
-} as const
-
-export const brandSwitch = {
-  open: 'Display settings',
-  title: 'Brand proposal',
-  lead: 'Preview the page in either proposal. This only changes what you see in this browser.',
-  options: { rovai: 'Rovai', stelaris: 'Stelaris' },
-  rovaiNote: 'Olive and paper',
-  stelarisNote: 'Navy and mist',
 } as const
 
 /** Floating Join button and its pop-up form (v1.1, BRAND §11). Drafted copy. */
@@ -199,7 +183,7 @@ export const twoWays = {
       'Book on partner sites with links already filled in',
     ],
   },
-  withRovai: {
+  withStelaris: {
     plan: 'Member',
     title: 'Let Stelaris handle it',
     items: ['Our team plans, quotes and books', 'You approve or request changes in the app'],
@@ -913,7 +897,7 @@ export const play = {
   twoWays: {
     question: 'Which sounds like you?',
     self: 'I like planning it myself',
-    withRovai: 'I’d rather hand it off',
+    withStelaris: 'I’d rather hand it off',
     fit: 'Your fit',
     seePlan: (plan: string) => `See the ${plan} plan`,
   },

@@ -24,9 +24,9 @@ export function TwoWays() {
   const ways = [
     { key: 'self' as const, planKey: 'free', ...twoWays.self, tone: 'surface' as const, stampTone: 'ink' as const },
     {
-      key: 'withRovai' as const,
+      key: 'withStelaris' as const,
       planKey: 'member',
-      ...twoWays.withRovai,
+      ...twoWays.withStelaris,
       tone: 'tint' as const,
       stampTone: 'sand' as const,
     },
@@ -47,7 +47,7 @@ export function TwoWays() {
           <div className="flex flex-wrap gap-2">
             {ways.map((w) => (
               <Chip key={w.key} selected={pick === w.key} onClick={() => setPick((p) => (p === w.key ? null : w.key))}>
-                {w.key === 'self' ? play.twoWays.self : play.twoWays.withRovai}
+                {w.key === 'self' ? play.twoWays.self : play.twoWays.withStelaris}
               </Chip>
             ))}
           </div>
@@ -125,4 +125,4 @@ export function TwoWays() {
   )
 }
 
-type Way = 'self' | 'withRovai'
+type Way = 'self' | 'withStelaris'

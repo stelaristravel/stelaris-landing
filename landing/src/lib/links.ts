@@ -1,6 +1,6 @@
 /** Section anchors and routes used across the page (LANDING_SPEC §3). */
 /** Fired on window with a plan key ('free' | 'member' | 'premium'): Plans rings that card. */
-export const PLAN_FOCUS_EVENT = 'rovai:plan-focus'
+export const PLAN_FOCUS_EVENT = 'stelaris:plan-focus'
 
 export const SECTION_IDS = {
   hero: 'top',
